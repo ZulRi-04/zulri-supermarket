@@ -1,0 +1,24 @@
+{
+  "tienda": {
+    "nombre": "ZulRi Supermarket",
+    "eslogan": "Electrodomésticos y más, con entrega en Guanajay y Artemisa",
+    "whatsapp": "5353745048",
+    "ubicacion": "Guanajay, Artemisa - Domicilio y recogida",
+    "horario": "Lunes a Sábado - 9:00 am a 6:00 pm",
+    "tasa_cup": 0
+  },
+  "productos": [
+    {"id":"split-milexus-1t","nombre":"Split Milexus 1 tonelada 220V frío/calor","precio":315,"precio_anterior":340,"categoria":"Climatización","descripcion":"Frío/calor, 220V. Consulta por instalación en Guanajay.","foto":"","disponible":true,"destacado":true},
+    {"id":"ventilador-recargable-16","nombre":"Ventilador recargable 16\" con luz LED","precio":68,"precio_anterior":78,"categoria":"Climatización","descripcion":"Batería de larga duración. Ideal para apagones.","foto":"","disponible":true,"destacado":false},
+    {"id":"nevera-milexus-42","nombre":"Nevera horizontal Milexus 4.2 pies","precio":295,"precio_anterior":null,"categoria":"Refrigeración","descripcion":"Congelador horizontal de 4.2 pies, bajo consumo.","foto":"","disponible":true,"destacado":false},
+    {"id":"olla-reina-6l","nombre":"Olla reina 6 litros","precio":58,"precio_anterior":62,"categoria":"Cocina","descripcion":"Multiuso: arroz, granos, carnes. 6 litros.","foto":"","disponible":true,"destacado":false},
+    {"id":"arrocera-saco-18","nombre":"Olla arrocera SACO 1.8 litros","precio":36,"precio_anterior":null,"categoria":"Cocina","descripcion":"Arroz perfecto sin pegarse. Mantiene caliente.","foto":"","disponible":true,"destacado":false},
+    {"id":"fogon-2-quemadores","nombre":"Fogón de gas 2 quemadores","precio":38,"precio_anterior":45,"categoria":"Cocina","descripcion":"Dos quemadores de alta llama. Encendido manual.","foto":"","disponible":true,"destacado":false},
+    {"id":"licuadora-eko","nombre":"Licuadora EKO vaso de cristal","precio":48,"precio_anterior":null,"categoria":"Cocina","descripcion":"Vaso de cristal resistente, varias velocidades.","foto":"","disponible":false,"destacado":false},
+    {"id":"lavadora-semi-8kg","nombre":"Lavadora semiautomática 8 kg","precio":240,"precio_anterior":265,"categoria":"Lavado","descripcion":"Lavado y centrifugado. 8 kg de capacidad.","foto":"","disponible":true,"destacado":false},
+    {"id":"tv-smart-32","nombre":"TV Smart 32 pulgadas","precio":145,"precio_anterior":160,"categoria":"TV","descripcion":"Smart TV con WiFi y apps. Entrada HDMI y USB.","foto":"","disponible":true,"destacado":false},
+    {"id":"panel-solar-100w","nombre":"Panel solar 100W monocristalino","precio":95,"precio_anterior":null,"categoria":"Energía","descripcion":"Alta eficiencia incluso con poca luz.","foto":"","disponible":true,"destacado":false},
+    {"id":"bateria-lifepo4-100ah","nombre":"Batería de litio LiFePO4 12V 100Ah","precio":350,"precio_anterior":null,"categoria":"Energía","descripcion":"BMS inteligente integrado. Miles de ciclos.","foto":"","disponible":false,"destacado":false},
+    {"id":"microondas-20l","nombre":"Microondas 20 litros","precio":85,"precio_anterior":92,"categoria":"Cocina","descripcion":"20L, varios niveles de potencia y descongelado.","foto":"","disponible":true,"destacado":false}
+  ]
+}
