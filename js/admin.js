@@ -21,6 +21,7 @@ function saveDraft() {
   $('#borrador-aviso').hidden = false;
 }
 
+/* ---------- acceso ---------- */
 function ruta() {
   const abierto = location.hash === '#admin';
   $('#admin').hidden = !abierto;
@@ -45,6 +46,7 @@ $('#gate-form').addEventListener('submit', e => {
 });
 $('#a-bloquear').addEventListener('click', () => { sessionStorage.removeItem('zulri_unlock'); puerta(); });
 
+/* ---------- datos ---------- */
 async function iniciar() {
   if (!draft) {
     draft = leer(K.draft, null);
@@ -65,11 +67,13 @@ async function iniciar() {
   renderFiltros(); renderLista(); renderTienda(); renderPend();
 }
 
+/* ---------- pestañas ---------- */
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('activa', x === b));
   document.querySelectorAll('.tab-cuerpo').forEach(c => c.hidden = c.id !== 'tab-' + b.dataset.tab);
 }));
 
+/* ---------- lista admin ---------- */
 function adminVisible() {
   let list = draft.productos.map((p, i) => ({p, i}));
   if (AF.estado === 'disponibles') list = list.filter(x => x.p.disponible);
@@ -184,6 +188,7 @@ $('#a-lista').addEventListener('change', e => {
   renderBulk();
 });
 
+/* ---------- arrastrar para reordenar ---------- */
 $('#a-lista').addEventListener('dragstart', e => {
   const row = e.target.closest('.prod-row'); if (!row) return;
   dragId = row.dataset.id; row.classList.add('dragging');
@@ -217,6 +222,7 @@ $('#a-lista').addEventListener('dragend', () => {
   document.querySelectorAll('.prod-row').forEach(r => r.classList.remove('dragging', 'drop-before', 'drop-after'));
 });
 
+/* ---------- formulario producto ---------- */
 function abrirForm(p) {
   editId = p ? p.id : null;
   $('#f-titulo').textContent = p ? 'Editar producto' : 'Nuevo producto';
@@ -289,6 +295,7 @@ $('#a-form').addEventListener('submit', e => {
   toast('Guardado en borrador. Recuerda Publicar.');
 });
 
+/* ---------- tienda ---------- */
 function renderTienda() {
   const t = draft.tienda || {};
   $('#s-nombre').value = t.nombre || ''; $('#s-eslogan').value = t.eslogan || '';
@@ -305,6 +312,7 @@ $('#s-form').addEventListener('submit', e => {
   saveDraft(); toast('Datos guardados. Publica para que se vean.');
 });
 
+/* ---------- GitHub ---------- */
 const ghConf = () => ({
   usuario: $('#g-usuario').value.trim(), repo: $('#g-repo').value.trim(),
   rama: $('#g-rama').value.trim() || 'main', token: $('#g-token').value.trim()

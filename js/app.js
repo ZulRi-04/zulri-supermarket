@@ -11,6 +11,7 @@ const LS_CART = 'zulri_cart_v1', LS_CK = 'zulri_checkout_v1';
 let DATA = null, cart = {}, step = 'list', dQty = 1, dId = null, lastFocus = null, undoCart = null;
 const F = {q: '', cat: '', ofertas: false, solo: false, sort: 'rel'};
 
+/* ---------- ilustraciones por categoría (cuando aún no hay foto) ---------- */
 const G = {
   climatizacion: '<rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36M18 38c0 4-3 4-3 8M32 38c0 4-3 4-3 8M46 38c0 4-3 4-3 8"/>',
   refrigeracion: '<rect x="16" y="6" width="32" height="52" rx="5"/><path d="M16 26h32M23 14v6M23 32v8"/>',
@@ -31,6 +32,7 @@ function tileHTML(p) {
     : `<div class="tile">${glyph(p.categoria)}</div>`;
 }
 
+/* ---------- WhatsApp ---------- */
 const waNum = () => (DATA?.tienda?.whatsapp || '').replace(/\D/g, '');
 const waLink = txt => `https://wa.me/${waNum()}?text=${encodeURIComponent(txt)}`;
 const cup = n => {
@@ -39,6 +41,7 @@ const cup = n => {
 };
 const ahorro = p => (p.precio_anterior && p.precio_anterior > p.precio) ? Math.round((1 - p.precio / p.precio_anterior) * 100) : 0;
 
+/* ---------- carga ---------- */
 async function load() {
   try {
     const r = await fetch('data/products.json', {cache: 'no-store'});
@@ -88,6 +91,7 @@ function renderStore() {
     </div>` : '';
 }
 
+/* ---------- filtros y grid ---------- */
 function renderChips() {
   const cats = [...new Set(DATA.productos.map(p => p.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   if (F.cat && !cats.includes(F.cat)) F.cat = '';
@@ -137,6 +141,7 @@ function renderGrid() {
   observeReveals();
 }
 
+/* ---------- reveal / nav / parallax ---------- */
 let io = null;
 function observeReveals() {
   const els = document.querySelectorAll('.reveal:not(.in)');
@@ -164,6 +169,7 @@ addEventListener('scroll', () => {
   });
 }, {passive: true});
 
+/* ---------- carrito ---------- */
 const saveCart = () => localStorage.setItem(LS_CART, JSON.stringify(cart));
 const units = () => Object.values(cart).reduce((a, b) => a + b, 0);
 const total = () => Object.entries(cart).reduce((a, [id, q]) => {
@@ -213,6 +219,7 @@ function clearCart() {
   toast('Carrito vaciado', {label: 'Deshacer', fn: () => { cart = {...undoCart.items}; saveCart(); renderBadge(); renderCart(); }});
 }
 
+/* ---------- drawers ---------- */
 function openDrawer(el) {
   lastFocus = document.activeElement;
   $('#detail').hidden = true; $('#cart').hidden = true;
@@ -253,6 +260,7 @@ function openDetail(id) {
   openDrawer($('#detail'));
 }
 
+/* ---------- render carrito ---------- */
 function renderCart() {
   const body = $('#cart-body'), foot = $('#cart-foot');
   if (step === 'form') return renderCheckout(body, foot);
@@ -375,6 +383,7 @@ async function copyMsg() {
   }
 }
 
+/* ---------- toast ---------- */
 let toastTimer = null;
 function toast(msg, action) {
   const t = $('#toast'), b = $('#toast-act');
@@ -386,6 +395,7 @@ function toast(msg, action) {
   toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
 }
 
+/* ---------- eventos ---------- */
 $('#busca').addEventListener('input', e => { F.q = e.target.value; renderGrid(); });
 $('#sort').addEventListener('change', e => { F.sort = e.target.value; renderGrid(); });
 $('#soloDisp').addEventListener('change', e => { F.solo = e.target.checked; renderGrid(); });
