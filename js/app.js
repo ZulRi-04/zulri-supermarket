@@ -289,18 +289,29 @@
     }
   });
 
+    let drawerOpen = false;
+
   const _openDrawerOriginal = openDrawer;
   openDrawer = function(el) {
-    history.pushState({drawer: 'open'}, '');
+    drawerOpen = true;
     _openDrawerOriginal(el);
   };
 
   const _closeDrawersOriginal = closeDrawers;
   closeDrawers = function() {
-    if (history.state && history.state.drawer) {
-      history.back();
-    } else {
-      _closeDrawersOriginal();
+    drawerOpen = false;
+    _closeDrawersOriginal();
+  };
+
+  window.addEventListener('popstate', e => {
+    if (drawerOpen) {
+      closeDrawers();
     }
+  });
+
+  const origOpenDrawer = openDrawer;
+  openDrawer = function(el) {
+    history.pushState({drawer: true}, '');
+    origOpenDrawer(el);
   };
 })();
