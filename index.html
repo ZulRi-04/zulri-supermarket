@@ -3,13 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZulRi Supermarket — Catálogo</title>
-<meta name="description" content="ZulRi Supermarket: electrodomésticos en Guanajay, Artemisa. Fotos, precios y pedidos por WhatsApp.">
+<title>ZulRi Supermarket</title>
+<meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.">
 <meta name="theme-color" content="#05080f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Cpath d='M36 8 16 36h12l-4 20 20-28H32z' fill='%23f5b83d'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZulRi">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="css/styles.css?v=10">
+<style>
+.install-screen{position:fixed;inset:0;z-index:100;background:var(--noche);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.install-screen.hidden{display:none}
+.install-logo{width:120px;height:120px;margin-bottom:30px}
+.install-title{font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px}
+.install-title .oro{background:linear-gradient(92deg,var(--oro-claro),var(--oro),#ffefc4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.install-sub{color:var(--muted);font-size:1rem;margin-bottom:40px;max-width:320px}
+.install-btn{background:linear-gradient(135deg,var(--oro-claro),var(--oro2));color:var(--oro-tinta);border:0;border-radius:16px;padding:18px 40px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(245,184,61,.3);transition:transform .2s}
+.install-btn:active{transform:scale(.95)}
+.install-btn:disabled{opacity:.5;cursor:not-allowed}
+.install-hint{color:var(--muted2);font-size:.82rem;margin-top:20px;max-width:280px}
+</style>
 </head>
 <body>
+
+<!-- Pantalla de instalación -->
+<div class="install-screen" id="install-screen">
+  <svg class="install-logo" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="80" fill="#05080f"/>
+    <path d="M288 64 L128 288h96l-32 160 160-224h-96z" fill="#f5b83d"/>
+  </svg>
+  <h1 class="install-title">ZulRi <span class="oro">Supermarket</span></h1>
+  <p class="install-sub">Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.</p>
+  <button class="install-btn" id="install-btn" disabled>⏳ Preparando instalación…</button>
+  <p class="install-hint" id="install-hint">Toca el botón para instalar la app en tu teléfono.</p>
+</div>
+
+<!-- App principal (oculta hasta instalar) -->
+<div id="app-content" hidden>
 
 <div class="bg" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
 
@@ -133,6 +165,53 @@
   <button class="toast-act" id="toast-act" hidden></button>
 </div>
 
+</div>
+
 <script src="js/app.js?v=10"></script>
+<script>
+// PWA: registrar service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW error:', err));
+}
+
+// PWA: botón de instalación
+let deferredPrompt;
+const installBtn = document.getElementById('install-btn');
+const installScreen = document.getElementById('install-screen');
+const appContent = document.getElementById('app-content');
+const installHint = document.getElementById('install-hint');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.disabled = false;
+  installBtn.textContent = '📲 Instalar aplicación';
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) {
+    installHint.textContent = 'Para instalar: menú del navegador → "Agregar a pantalla de inicio" o "Instalar app".';
+    return;
+  }
+  deferredPrompt.prompt();
+  const choiceResult = await deferredPrompt.userChoice;
+  if (choiceResult.outcome === 'accepted') {
+    installScreen.classList.add('hidden');
+    appContent.hidden = false;
+  }
+  deferredPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  installScreen.classList.add('hidden');
+  appContent.hidden = false;
+});
+
+// Si ya está instalada, ocultar pantalla de instalación
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  installScreen.classList.add('hidden');
+  appContent.hidden = false;
+}
+</script>
 </body>
 </html>
