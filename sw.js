@@ -5,13 +5,15 @@ const urlsToCache = [
   '/css/styles.css?v=10',
   '/js/app.js?v=10',
   '/data/products.json',
-  '/manifest.json'
+  '/manifest.json',
+  '/icon.svg'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(urlsToCache))
+      .catch(err => console.log('Cache error:', err))
   );
 });
 
