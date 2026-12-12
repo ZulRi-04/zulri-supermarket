@@ -211,15 +211,10 @@ window.addEventListener('appinstalled', () => {
   `;
 });
 
-// Si ya está instalada, mostrar mensaje
+// Si ya está instalada, ocultar pantalla de instalación y mostrar catálogo
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-  installScreen.innerHTML = `
-    <div style="text-align:center">
-      <img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:20px" alt="ZulRi">
-      <h1 style="font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px">✓ Ya tienes la app</h1>
-      <p style="color:var(--muted);font-size:1rem;max-width:320px;margin:0 auto">Abre <b>ZulRi</b> desde tu pantalla de inicio.</p>
-    </div>
-  `;
+  installScreen.classList.add('hidden');
+  appContent.hidden = false;
 }
 </script>
 </body>
