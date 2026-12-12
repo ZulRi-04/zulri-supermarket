@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZulRi Supermarket</title>
 <meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.">
-<meta name="theme-color" content="#05080f">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,18 +13,18 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=13">
 <style>
-.install-screen{position:fixed;inset:0;z-index:100;background:var(--noche);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.install-screen{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
 .install-screen.hidden{display:none}
-.install-logo{width:120px;height:120px;margin-bottom:30px;border-radius:20px;object-fit:cover}
-.install-title{font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px}
-.install-title .oro{background:linear-gradient(92deg,var(--oro-claro),var(--oro),#ffefc4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.install-sub{color:var(--muted);font-size:1rem;margin-bottom:40px;max-width:320px}
-.install-btn{background:linear-gradient(135deg,var(--oro-claro),var(--oro2));color:var(--oro-tinta);border:0;border-radius:16px;padding:18px 40px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(245,184,61,.3);transition:transform .2s}
-.install-btn:active{transform:scale(.95)}
-.install-btn:disabled{opacity:.5;cursor:not-allowed}
-.install-hint{color:var(--muted2);font-size:.82rem;margin-top:20px;max-width:280px}
+.install-logo{width:120px;height:120px;margin-bottom:36px;border-radius:28px;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.install-title{font-size:2.4rem;font-weight:700;color:#fff;margin-bottom:14px;letter-spacing:-.02em}
+.install-title .oro{color:#d4af37}
+.install-sub{color:#a0a0a0;font-size:1.05rem;margin-bottom:48px;max-width:360px;line-height:1.5}
+.install-btn{background:#d4af37;color:#000;border:0;border-radius:980px;padding:18px 48px;font-size:1.05rem;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 12px 40px rgba(212,175,55,.3);transition:all .3s ease}
+.install-btn:active{transform:scale(.96)}
+.install-btn:disabled{opacity:.4;cursor:not-allowed}
+.install-hint{color:#666;font-size:.85rem;margin-top:24px;max-width:320px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -41,10 +38,8 @@
   <p class="install-hint" id="install-hint">Toca el botón para instalar la app en tu teléfono.</p>
 </div>
 
-<!-- App principal (oculta hasta instalar) -->
+<!-- App principal -->
 <div id="app-content" hidden>
-
-<div class="bg" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
 
 <header class="site-head">
   <div class="wrap head-in">
@@ -58,79 +53,43 @@
       <span class="badge-count" id="cart-count" hidden>0</span>
     </button>
   </div>
-  <nav class="head-nav">
-    <a href="#catalogo">Catálogo</a>
-    <a href="#catalogo" id="nav-ofertas">Ofertas</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
 </header>
 
 <main>
   <section id="inicio" class="hero">
     <div class="wrap">
       <p class="kicker">Guanajay · Artemisa · Cuba</p>
-      <h1 id="h-nombre">ZulRi <span class="oro">Supermarket</span></h1>
-      <p id="h-eslogan" class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
-      <div class="hero-chips">
-        <span class="chip-info">🚚 Domicilio</span>
-        <span class="chip-info">🏬 Recogida</span>
-        <span class="chip-info">💬 WhatsApp</span>
-      </div>
+      <h1>ZulRi <span class="oro">Supermarket</span></h1>
+      <p class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
       <div class="hero-cta">
         <a class="btn oro" href="#catalogo">Ver catálogo</a>
         <a class="btn azul" id="h-wa" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
       </div>
-      <div class="hero-stats">
-        <span><b id="st-prod">0</b> productos</span>
-        <span><b id="st-cat">0</b> categorías</span>
-      </div>
     </div>
-    <div class="wrap"><div id="hero-feat" class="hero-feat"></div></div>
   </section>
 
   <section id="catalogo" class="catalogo">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>Catálogo</h2>
-        <p class="contador" id="count"></p>
-      </div>
-      <div class="toolbar">
-        <input id="busca" type="search" placeholder="Buscar producto…" autocomplete="off">
-        <div class="chips" id="cats"></div>
-        <div class="tool-row">
-          <button class="chip toggle" id="chip-ofertas" aria-pressed="false">🔥 Ofertas</button>
-          <label class="switch"><input type="checkbox" id="soloDisp"> Solo disponibles</label>
-          <select id="sort">
-            <option value="rel">Orden de la tienda</option>
-            <option value="nombre">Nombre A–Z</option>
-            <option value="precio-asc">Precio: menor a mayor</option>
-            <option value="precio-desc">Precio: mayor a menor</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
-      <p class="estado" id="estado">Cargando catálogo…</p>
+      <h2>Catálogo</h2>
+      <p class="lede">Explora nuestras categorías.</p>
     </div>
+    <div id="categorias-container"></div>
   </section>
 
   <section id="contacto" class="contacto">
     <div class="wrap">
-      <div class="contacto-in">
-        <div>
-          <h2>Contacto</h2>
-          <p class="muted" id="f-ubic"></p>
-          <p class="muted" id="f-horario"></p>
-          <a class="btn oro" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
-        </div>
-        <div class="contacto-card">
-          <h3>¿Cómo comprar?</h3>
-          <ol>
-            <li>Añade productos al carrito 🛒</li>
-            <li>Pulsa <b>Finalizar pedido</b></li>
-            <li>Se abre WhatsApp con tu pedido listo</li>
-            <li>Coordinamos pago y entrega</li>
-          </ol>
-        </div>
+      <h2>Contacto</h2>
+      <p class="muted" id="f-ubic"></p>
+      <p class="muted" id="f-horario"></p>
+      <a class="btn oro" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
+      <div class="contacto-card">
+        <h3>¿Cómo comprar?</h3>
+        <ol>
+          <li>Añade productos al carrito 🛒</li>
+          <li>Pulsa <b>Finalizar pedido</b></li>
+          <li>Se abre WhatsApp con tu pedido listo</li>
+          <li>Coordinamos pago y entrega</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -168,14 +127,12 @@
 
 </div>
 
-<script src="js/app.js?v=12"></script>
+<script src="js/app.js?v=13"></script>
 <script>
-// PWA: registrar service worker
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
 }
 
-// PWA: botón de instalación
 let deferredPrompt;
 const installBtn = document.getElementById('install-btn');
 const installScreen = document.getElementById('install-screen');
@@ -204,17 +161,9 @@ installBtn.addEventListener('click', async () => {
 });
 
 window.addEventListener('appinstalled', () => {
-  installScreen.innerHTML = `
-    <div style="text-align:center">
-      <img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:20px" alt="ZulRi">
-      <h1 style="font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px">✓ Aplicación instalada</h1>
-      <p style="color:var(--muted);font-size:1rem;max-width:320px;margin:0 auto 30px">Busca <b>ZulRi</b> en tu pantalla de inicio y ábrela desde ahí.</p>
-      <p style="color:var(--muted2);font-size:.82rem">Esta página ya no es necesaria. Puedes cerrarla.</p>
-    </div>
-  `;
+  installScreen.innerHTML = `<div style="text-align:center"><img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:28px" alt="ZulRi"><h1 style="font-size:2.4rem;font-weight:700;color:#fff;margin-bottom:14px">✓ Aplicación instalada</h1><p style="color:#a0a0a0;font-size:1.05rem;max-width:360px;margin:0 auto 30px">Busca <b>ZulRi</b> en tu pantalla de inicio y ábrela desde ahí.</p><p style="color:#666;font-size:.85rem">Esta página ya no es necesaria. Puedes cerrarla.</p></div>`;
 });
 
-// Si ya está instalada, ocultar pantalla de instalación y mostrar catálogo
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
   installScreen.classList.add('hidden');
   appContent.hidden = false;
