@@ -5,10 +5,10 @@
 [hidden]{display:none!important}
 
 :root{
-  --bg:#f5f5f7;
-  --bg-soft:#ffffff;
-  --bg-card:#ffffff;
-  --bg-elevated:#fafafa;
+  --bg:#e8e8ed;
+  --bg-soft:#f5f5f7;
+  --bg-card:#f5f5f7;
+  --bg-elevated:#e8e8ed;
   --border:rgba(0,0,0,.08);
   --border-strong:rgba(0,0,0,.15);
   --accent:#0071e3;
