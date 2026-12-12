@@ -6,7 +6,7 @@ const urlsToCache = [
   '/js/app.js?v=10',
   '/data/products.json',
   '/manifest.json',
-  '/icon.svg'
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
