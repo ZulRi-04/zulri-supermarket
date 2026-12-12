@@ -282,4 +282,25 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('scrim').hidden) closeDrawers(); });
 
   loadCatalog();
+  // Manejo del botón atrás del teléfono
+  window.addEventListener('popstate', e => {
+    if (e.state && e.state.drawer) {
+      closeDrawers();
+    }
+  });
+
+  const _openDrawerOriginal = openDrawer;
+  openDrawer = function(el) {
+    history.pushState({drawer: 'open'}, '');
+    _openDrawerOriginal(el);
+  };
+
+  const _closeDrawersOriginal = closeDrawers;
+  closeDrawers = function() {
+    if (history.state && history.state.drawer) {
+      history.back();
+    } else {
+      _closeDrawersOriginal();
+    }
+  };
 })();
