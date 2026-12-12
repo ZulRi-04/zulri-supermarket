@@ -30,10 +30,7 @@
 
 <!-- Pantalla de instalación -->
 <div class="install-screen" id="install-screen">
-  <svg class="install-logo" viewBox="0 0 512 512">
-    <rect width="512" height="512" rx="80" fill="#05080f"/>
-    <path d="M288 64 L128 288h96l-32 160 160-224h-96z" fill="#f5b83d"/>
-  </svg>
+  <img class="install-logo" src="logo.png" alt="ZulRi Supermarket">
   <h1 class="install-title">ZulRi <span class="oro">Supermarket</span></h1>
   <p class="install-sub">Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.</p>
   <button class="install-btn" id="install-btn" disabled>⏳ Preparando instalación…</button>
@@ -48,7 +45,7 @@
 <header class="site-head">
   <div class="wrap head-in">
     <a class="brand" href="#inicio">
-      <svg viewBox="0 0 64 64" class="brand-ico"><rect width="64" height="64" rx="14" fill="#0b1526"/><path d="M36 8 16 36h12l-4 20 20-28H32z" fill="#f5b83d"/></svg>
+      <img src="logo.png" class="brand-ico" alt="ZulRi">
       <span class="brand-txt"><strong>ZulRi</strong><em>Supermarket</em></span>
     </a>
     <button class="cart-btn" id="cart-btn">
@@ -220,10 +217,7 @@ window.addEventListener('appinstalled', () => {
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
   installScreen.innerHTML = `
     <div style="text-align:center">
-      <svg width="120" height="120" viewBox="0 0 512 512" style="margin-bottom:30px">
-        <rect width="512" height="512" rx="80" fill="#05080f"/>
-        <path d="M288 64 L128 288h96l-32 160 160-224h-96z" fill="#f5b83d"/>
-      </svg>
+      <img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:20px" alt="ZulRi">
       <h1 style="font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px">✓ Ya tienes la app</h1>
       <p style="color:var(--muted);font-size:1rem;max-width:320px;margin:0 auto">Abre <b>ZulRi</b> desde tu pantalla de inicio.</p>
     </div>
