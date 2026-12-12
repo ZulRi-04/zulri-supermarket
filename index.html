@@ -7,7 +7,7 @@
 <meta name="description" content="ZulRi Supermarket: electrodomésticos en Guanajay, Artemisa. Fotos, precios y pedidos por WhatsApp.">
 <meta name="theme-color" content="#05080f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Cpath d='M36 8 16 36h12l-4 20 20-28H32z' fill='%23f5b83d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 <body>
 
@@ -36,8 +36,8 @@
   <section id="inicio" class="hero">
     <div class="wrap">
       <p class="kicker">Guanajay · Artemisa · Cuba</p>
-      <h1>ZulRi <span class="oro">Supermarket</span></h1>
-      <p class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
+      <h1 id="h-nombre">ZulRi <span class="oro">Supermarket</span></h1>
+      <p id="h-eslogan" class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
       <div class="hero-chips">
         <span class="chip-info">🚚 Domicilio</span>
         <span class="chip-info">🏬 Recogida</span>
@@ -52,13 +52,15 @@
         <span><b id="st-cat">0</b> categorías</span>
       </div>
     </div>
-    <div id="hero-feat" class="hero-feat"></div>
+    <div class="wrap"><div id="hero-feat" class="hero-feat"></div></div>
   </section>
 
   <section id="catalogo" class="catalogo">
     <div class="wrap">
-      <h2>Catálogo</h2>
-      <p class="contador" id="count"></p>
+      <div class="sec-head">
+        <h2>Catálogo</h2>
+        <p class="contador" id="count"></p>
+      </div>
       <div class="toolbar">
         <input id="busca" type="search" placeholder="Buscar producto…" autocomplete="off">
         <div class="chips" id="cats"></div>
@@ -80,18 +82,22 @@
 
   <section id="contacto" class="contacto">
     <div class="wrap">
-      <h2>Contacto</h2>
-      <p class="muted" id="f-ubic"></p>
-      <p class="muted" id="f-horario"></p>
-      <a class="btn oro" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
-      <div class="contacto-card">
-        <h3>¿Cómo comprar?</h3>
-        <ol>
-          <li>Añade productos al carrito 🛒</li>
-          <li>Pulsa <b>Finalizar pedido</b></li>
-          <li>Se abre WhatsApp con tu pedido listo</li>
-          <li>Coordinamos pago y entrega</li>
-        </ol>
+      <div class="contacto-in">
+        <div>
+          <h2>Contacto</h2>
+          <p class="muted" id="f-ubic"></p>
+          <p class="muted" id="f-horario"></p>
+          <a class="btn oro" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
+        </div>
+        <div class="contacto-card">
+          <h3>¿Cómo comprar?</h3>
+          <ol>
+            <li>Añade productos al carrito 🛒</li>
+            <li>Pulsa <b>Finalizar pedido</b></li>
+            <li>Se abre WhatsApp con tu pedido listo</li>
+            <li>Coordinamos pago y entrega</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -99,8 +105,7 @@
 
 <footer class="pie">
   <div class="wrap pie-in">
-    <span>© <span id="year"></span> ZulRi Supermarket</span>
-    <a href="#admin" class="admin-link">Panel del vendedor</a>
+    <span>© <span id="year"></span> ZulRi Supermarket · Guanajay, Artemisa</span>
   </div>
 </footer>
 
@@ -109,7 +114,7 @@
 <aside class="drawer" id="detail" hidden>
   <div class="drawer-head">
     <strong id="d-cat">Producto</strong>
-    <button class="close" data-close>✕</button>
+    <button class="close" data-close aria-label="Cerrar">✕</button>
   </div>
   <div class="drawer-body" id="d-body"></div>
 </aside>
@@ -117,131 +122,17 @@
 <aside class="drawer" id="cart" hidden>
   <div class="drawer-head">
     <strong>🛒 Tu carrito</strong>
-    <button class="close" data-close>✕</button>
+    <button class="close" data-close aria-label="Cerrar">✕</button>
   </div>
   <div class="drawer-body" id="cart-body"></div>
   <div class="drawer-foot" id="cart-foot"></div>
 </aside>
-
-<section class="admin" id="admin" hidden>
-  <div class="admin-shell">
-    <div class="admin-top">
-      <strong>⚙️ Panel · ZulRi</strong>
-      <span class="admin-top-acts">
-        <button class="btn mini gris" id="a-bloquear" hidden>Bloquear</button>
-        <a href="#" class="btn mini gris">Cerrar ✕</a>
-      </span>
-    </div>
-    <div id="gate">
-      <p class="muted" id="gate-msg"></p>
-      <form class="form" id="gate-form">
-        <label>Clave del panel<input type="password" id="gate-pass" autocomplete="current-password" required></label>
-        <button class="btn oro" type="submit" id="gate-btn">Entrar</button>
-      </form>
-      <p class="muted chico">La clave se guarda solo en este dispositivo.</p>
-    </div>
-    <div id="panel" hidden>
-      <nav class="tabs">
-        <button class="tab activa" data-tab="productos">Productos</button>
-        <button class="tab" data-tab="tienda">Tienda</button>
-        <button class="tab" data-tab="publicar">Publicar</button>
-      </nav>
-      <p class="aviso" id="borrador-aviso" hidden>✏️ Tienes cambios sin publicar.</p>
-      <div class="tab-cuerpo" id="tab-productos">
-        <div class="admin-toolbar">
-          <input type="search" id="a-busca" placeholder="Buscar en mis productos…">
-          <select id="a-sort">
-            <option value="manual">Orden manual</option>
-            <option value="nombre">Nombre A–Z</option>
-            <option value="precio-asc">Precio ↑</option>
-            <option value="precio-desc">Precio ↓</option>
-          </select>
-        </div>
-        <div class="chips" id="a-filtros"></div>
-        <div class="bulk-bar" id="bulk-bar" hidden>
-          <label class="check"><input type="checkbox" id="sel-all"> Todos</label>
-          <span class="muted chico" id="bulk-count"></span>
-          <button class="btn mini gris" id="bulk-on">Disponibles</button>
-          <button class="btn mini gris" id="bulk-off">Agotados</button>
-          <button class="btn mini danger" id="bulk-del">Borrar</button>
-          <button class="btn mini gris" id="bulk-clear">Limpiar</button>
-        </div>
-        <button class="btn oro" id="a-nuevo">＋ Añadir producto</button>
-        <div id="a-lista"></div>
-        <form class="form" id="a-form" hidden>
-          <h3 id="f-titulo">Nuevo producto</h3>
-          <label>Nombre *<input id="f-nombre" required maxlength="120"></label>
-          <div class="fila">
-            <label>Precio USD *<input type="number" id="f-precio" min="0" step="0.01" required></label>
-            <label>Precio anterior<input type="number" id="f-anterior" min="0" step="0.01" placeholder="opcional"></label>
-          </div>
-          <label>Categoría<input id="f-categoria" list="cats-dl" placeholder="Climatización, Cocina…"><datalist id="cats-dl"></datalist></label>
-          <label>Descripción<textarea id="f-descripcion" rows="3" maxlength="500"></textarea></label>
-          <div class="fila">
-            <label class="check"><input type="checkbox" id="f-disponible" checked> Disponible</label>
-            <label class="check"><input type="checkbox" id="f-destacado"> Destacado</label>
-          </div>
-          <label>Foto<input type="file" id="f-foto" accept="image/*"></label>
-          <div class="foto-fila">
-            <img id="f-preview" alt="" hidden>
-            <button type="button" class="btn mini gris" id="f-quitarfoto" hidden>Quitar foto</button>
-          </div>
-          <div class="fila">
-            <button type="submit" class="btn oro" id="f-guardar">Guardar</button>
-            <button type="button" class="btn gris" id="f-cancelar">Cancelar</button>
-          </div>
-        </form>
-      </div>
-      <div class="tab-cuerpo" id="tab-tienda" hidden>
-        <form class="form" id="s-form">
-          <label>Nombre de la tienda<input id="s-nombre"></label>
-          <label>Eslogan<input id="s-eslogan"></label>
-          <label>WhatsApp (solo números, con código país)<input type="tel" id="s-whatsapp" placeholder="5353745048"></label>
-          <label>Ubicación / entregas<input id="s-ubicacion"></label>
-          <label>Horario<input id="s-horario"></label>
-          <label>Tasa USD → CUP (0 = no mostrar)<input type="number" id="s-tasa" min="0" step="1"></label>
-          <button class="btn oro" type="submit" id="s-guardar">Guardar datos</button>
-        </form>
-      </div>
-      <div class="tab-cuerpo" id="tab-publicar" hidden>
-        <h3>Conexión con GitHub</h3>
-        <form class="form" id="g-form">
-          <div class="fila">
-            <label>Usuario GitHub<input id="g-usuario" placeholder="tu-usuario"></label>
-            <label>Repositorio<input id="g-repo" placeholder="zulri-supermarket"></label>
-          </div>
-          <div class="fila">
-            <label>Rama<input id="g-rama" placeholder="main"></label>
-            <label>Token<input type="password" id="g-token" placeholder="github_pat_…"></label>
-          </div>
-          <div class="fila">
-            <button type="button" class="btn gris" id="g-probar">Probar conexión</button>
-            <button type="submit" class="btn gris" id="g-guardar">Guardar conexión</button>
-          </div>
-          <p class="muted chico" id="g-estado"></p>
-        </form>
-        <hr>
-        <button class="btn oro grande" id="pub-github">🚀 Publicar en GitHub</button>
-        <p class="muted chico">Sube fotos y catálogo. GitHub Pages tarda ~1 minuto.</p>
-        <hr>
-        <h3>Sin token: modo manual</h3>
-        <button class="btn gris" id="pub-json">⬇ Descargar products.json</button>
-        <div id="pub-imgs"></div>
-        <p class="muted chico">Sube el archivo a <code>data/</code> y las fotos a <code>images/</code> en github.com.</p>
-        <hr>
-        <button class="btn gris" id="a-recargar">↺ Descartar borrador y recargar</button>
-        <p class="muted" id="pub-msg"></p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="toast" id="toast" hidden>
   <span id="toast-msg"></span>
   <button class="toast-act" id="toast-act" hidden></button>
 </div>
 
-<script src="js/app.js?v=9"></script>
-<script src="js/admin.js?v=9"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>
