@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zulri-v3';
+const CACHE_NAME = 'zulri-v4';
 const urlsToCache = [
   './',
   './index.html',
