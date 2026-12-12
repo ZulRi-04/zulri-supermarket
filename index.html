@@ -7,16 +7,17 @@
 <meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.">
 <meta name="theme-color" content="#05080f">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZulRi">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/styles.css?v=10">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="css/styles.css?v=11">
 <style>
 .install-screen{position:fixed;inset:0;z-index:100;background:var(--noche);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
 .install-screen.hidden{display:none}
-.install-logo{width:120px;height:120px;margin-bottom:30px}
+.install-logo{width:120px;height:120px;margin-bottom:30px;border-radius:20px;object-fit:cover}
 .install-title{font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px}
 .install-title .oro{background:linear-gradient(92deg,var(--oro-claro),var(--oro),#ffefc4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .install-sub{color:var(--muted);font-size:1rem;margin-bottom:40px;max-width:320px}
@@ -164,7 +165,7 @@
 
 </div>
 
-<script src="js/app.js?v=10"></script>
+<script src="js/app.js?v=11"></script>
 <script>
 // PWA: registrar service worker
 if ('serviceWorker' in navigator) {
@@ -202,10 +203,7 @@ installBtn.addEventListener('click', async () => {
 window.addEventListener('appinstalled', () => {
   installScreen.innerHTML = `
     <div style="text-align:center">
-      <svg width="120" height="120" viewBox="0 0 512 512" style="margin-bottom:30px">
-        <rect width="512" height="512" rx="80" fill="#05080f"/>
-        <path d="M288 64 L128 288h96l-32 160 160-224h-96z" fill="#f5b83d"/>
-      </svg>
+      <img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:20px" alt="ZulRi">
       <h1 style="font-size:2rem;font-weight:800;color:var(--tinta);margin-bottom:10px">✓ Aplicación instalada</h1>
       <p style="color:var(--muted);font-size:1rem;max-width:320px;margin:0 auto 30px">Busca <b>ZulRi</b> en tu pantalla de inicio y ábrela desde ahí.</p>
       <p style="color:var(--muted2);font-size:.82rem">Esta página ya no es necesaria. Puedes cerrarla.</p>
