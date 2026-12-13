@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "bateria-lifepo4-100ah",
-      "nombre": "Batería de litio LiFePO4 12V 100Ah",
-      "precio": 350,
-      "precio_anterior": null,
-      "categoria": "Energía",
-      "descripcion": "BMS inteligente integrado. Miles de ciclos.",
-      "foto": "",
-      "disponible": false,
-      "destacado": false
-    },
-    {
       "id": "microondas-20l",
       "nombre": "Microondas 20 litros",
       "precio": 85,
