@@ -2,12 +2,16 @@ const CACHE_NAME = 'zulri-v5';
 const STATIC_CACHE = 'zulri-static-v5';
 
 // Archivos que se cachean siempre (logo, CSS, JS, manifest)
-const staticAssets = [
+const urlsToCache = [
   './',
   './index.html',
-  './css/styles.css?v=12',
-  './js/app.js?v=12',
+  './admin.html',
+  './css/styles.css?v=14',
+  './js/app.js?v=14',
+  './js/admin.js?v=14',
+  './data/products.json',
   './manifest.json',
+  './manifest-admin.json',
   './logo.png',
   './icon-512.png'
 ];
