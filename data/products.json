@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "nevera-milexus-42",
-      "nombre": "Nevera horizontal Milexus 4.2 pies",
-      "precio": 295,
-      "precio_anterior": null,
-      "categoria": "Refrigeración",
-      "descripcion": "Congelador horizontal de 4.2 pies, bajo consumo.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "olla-reina-6l",
       "nombre": "Olla reina 6 litros",
       "precio": 58,
