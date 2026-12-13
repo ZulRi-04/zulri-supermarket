@@ -7,5 +7,17 @@
     "horario": "Lunes a Sábado - 9:00 am a 6:00 pm",
     "tasa_cup": 0
   },
-  "productos": []
+  "productos": [
+    {
+      "id": "prod-1797201601967",
+      "nombre": "Arrocera maf 1.8",
+      "precio": 28,
+      "precio_anterior": null,
+      "categoria": "Cocina",
+      "descripcion": "Arrocera maf negra o roja de 1.8l cocción a vapor",
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797201601967.jpg",
+      "disponible": true,
+      "destacado": false
+    }
+  ]
 }
