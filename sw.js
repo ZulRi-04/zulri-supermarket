@@ -1,12 +1,12 @@
-const CACHE_NAME = 'zulri-v6';
+const CACHE_NAME = 'zulri-v7';
 
 const urlsToCache = [
   './',
   './index.html',
   './admin.html',
-  './css/styles.css?v=14',
-  './js/app.js?v=14',
-  './js/admin.js?v=14',
+  './css/styles.css?v=15',
+  './js/app.js?v=15',
+  './js/admin.js?v=15',
   './data/products.json',
   './manifest.json',
   './manifest-admin.json',
@@ -53,5 +53,15 @@ self.addEventListener('fetch', event => {
       caches.match(event.request)
         .then(cached => cached || fetch(event.request))
     );
+  }
+});
+
+// Escuchar mensaje para forzar actualización
+self.addEventListener('message', event => {
+  if (event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    self.clients.matchAll().then(clients => {
+      clients.forEach(client => client.postMessage('RELOAD'));
+    });
   }
 });

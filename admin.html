@@ -5,11 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZulRi Admin</title>
 <meta name="theme-color" content="#0071e3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZulRi Admin">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="manifest" href="manifest-admin.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=14">
+<link rel="stylesheet" href="css/styles.css?v=15">
 <style>
+.install-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.install-screen.hidden{display:none}
+.install-logo{width:120px;height:120px;margin-bottom:36px;border-radius:28px;object-fit:cover;box-shadow:var(--shadow-lg)}
+.install-title{font-size:2.4rem;font-weight:700;color:var(--text);margin-bottom:14px;letter-spacing:-.02em}
+.install-sub{color:var(--text-soft);font-size:1.05rem;margin-bottom:48px;max-width:360px;line-height:1.5}
+.install-btn{background:var(--accent);color:#fff;border:0;border-radius:980px;padding:18px 48px;font-size:1.05rem;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 12px 40px rgba(0,113,227,.3);transition:all .3s ease}
+.install-btn:active{transform:scale(.96)}
+.install-btn:disabled{opacity:.4;cursor:not-allowed}
+.install-hint{color:var(--text-muted);font-size:.85rem;margin-top:24px;max-width:320px;line-height:1.4}
 .admin-header{padding:20px var(--pad);border-bottom:1px solid var(--border);background:var(--bg-soft)}
 .admin-title{font-size:1.5rem;font-weight:700;margin-bottom:4px}
 .admin-subtitle{color:var(--text-soft);font-size:.9rem}
@@ -43,6 +59,18 @@
 </style>
 </head>
 <body>
+
+<!-- Pantalla de instalación -->
+<div class="install-screen" id="install-screen">
+  <img class="install-logo" src="logo.png" alt="ZulRi Admin">
+  <h1 class="install-title">ZulRi <span style="color:var(--accent)">Admin</span></h1>
+  <p class="install-sub">Panel de administración del catálogo</p>
+  <button class="install-btn" id="install-btn" disabled>⏳ Preparando instalación…</button>
+  <p class="install-hint" id="install-hint">Toca el botón para instalar la app en tu teléfono.</p>
+</div>
+
+<!-- App principal -->
+<div id="app-content" hidden>
 
 <header class="admin-header">
   <h1 class="admin-title">⚙️ ZulRi Admin</h1>
@@ -125,11 +153,89 @@
 
 </main>
 
-<script src="js/admin.js?v=14"></script>
+</div>
+
+<script src="js/admin.js?v=15"></script>
 <script>
+// PWA: Service Worker con actualización forzada
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
+  navigator.serviceWorker.register('sw.js?v=15').then(reg => {
+    // Forzar actualización inmediata si hay nueva versión
+    if (reg.waiting) {
+      reg.waiting.postMessage({type: 'SKIP_WAITING'});
+    }
+    reg.addEventListener('updatefound', () => {
+      const newWorker = reg.installing;
+      newWorker.addEventListener('statechange', () => {
+        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+          // Hay nueva versión, forzar recarga
+          newWorker.postMessage({type: 'SKIP_WAITING'});
+        }
+      });
+    });
+  }).catch(err => console.log('SW error:', err));
+  
+  // Escuchar mensaje del SW para recargar
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data === 'RELOAD') {
+      window.location.reload();
+    }
+  });
 }
+
+// PWA: Instalación
+let deferredPrompt;
+const installBtn = document.getElementById('install-btn');
+const installScreen = document.getElementById('install-screen');
+const appContent = document.getElementById('app-content');
+const installHint = document.getElementById('install-hint');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.disabled = false;
+  installBtn.textContent = '📲 Instalar aplicación';
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) {
+    installHint.textContent = 'Para instalar: menú del navegador → "Agregar a pantalla de inicio" o "Instalar app".';
+    return;
+  }
+  deferredPrompt.prompt();
+  const choiceResult = await deferredPrompt.userChoice;
+  if (choiceResult.outcome === 'accepted') {
+    installBtn.textContent = '⏳ Instalando...';
+    installBtn.disabled = true;
+  }
+  deferredPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  installScreen.innerHTML = `<div style="text-align:center"><img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:28px" alt="ZulRi"><h1 style="font-size:2.4rem;font-weight:700;color:var(--text);margin-bottom:14px">✓ Aplicación instalada</h1><p style="color:var(--text-soft);font-size:1.05rem;max-width:360px;margin:0 auto 30px">Busca <b>ZulRi Admin</b> en tu pantalla de inicio.</p><p style="color:var(--text-muted);font-size:.85rem">Esta página ya no es necesaria.</p></div>`;
+});
+
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  installScreen.classList.add('hidden');
+  appContent.hidden = false;
+}
+
+// Forzar actualización al hacer pull-to-refresh
+let lastRefresh = Date.now();
+window.addEventListener('pageshow', event => {
+  if (event.persisted || (Date.now() - lastRefresh < 3000)) {
+    // Recarga forzada
+    if ('caches' in window) {
+      caches.keys().then(names => {
+        names.forEach(name => {
+          if (name.includes('zulri')) caches.delete(name);
+        });
+      });
+    }
+    window.location.reload();
+  }
+  lastRefresh = Date.now();
+});
 </script>
 </body>
 </html>
