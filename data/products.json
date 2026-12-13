@@ -7,17 +7,5 @@
     "horario": "Lunes a Sábado - 9:00 am a 6:00 pm",
     "tasa_cup": 0
   },
-  "productos": [
-    {
-      "id": "microondas-20l",
-      "nombre": "Microondas 20 litros",
-      "precio": 85,
-      "precio_anterior": 92,
-      "categoria": "Cocina",
-      "descripcion": "20L, varios niveles de potencia y descongelado.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    }
-  ]
+  "productos": []
 }
