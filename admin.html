@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="css/styles.css?v=14">
 <style>
 .admin-header{padding:20px var(--pad);border-bottom:1px solid var(--border);background:var(--bg-soft)}
-.admin-title{font-size:1.5rem;font-weight:700;margin-bottom:8px}
+.admin-title{font-size:1.5rem;font-weight:700;margin-bottom:4px}
 .admin-subtitle{color:var(--text-soft);font-size:.9rem}
 .admin-content{padding:24px var(--pad);max-width:800px;margin:0 auto}
-.product-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.product-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:24px}
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text-soft);margin-bottom:6px}
 .form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 14px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem;outline:none;transition:border-color .3s}
@@ -25,8 +25,7 @@
 .image-preview img{width:100%;height:100%;object-fit:cover}
 .image-preview svg{width:50%;height:50%;opacity:.3}
 .product-list{display:flex;flex-direction:column;gap:12px}
-.product-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;cursor:pointer;transition:all .3s}
-.product-item:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.product-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center}
 .product-thumb{width:60px;height:60px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg)}
 .product-thumb img{width:100%;height:100%;object-fit:cover}
 .product-thumb svg{width:100%;height:100%;opacity:.3}
@@ -35,11 +34,12 @@
 .product-info p{font-size:.85rem;color:var(--text-soft);margin:0}
 .product-actions{display:flex;gap:8px}
 .btn-small{padding:8px 12px;font-size:.8rem;border-radius:980px}
-.config-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
-.config-section h3{font-size:1.1rem;font-weight:600;margin-bottom:16px;color:var(--accent)}
 .status-msg{padding:12px 16px;border-radius:12px;margin-top:12px;font-size:.9rem}
 .status-msg.success{background:rgba(52,199,89,.1);color:var(--success);border:1px solid rgba(52,199,89,.3)}
 .status-msg.error{background:rgba(255,59,48,.1);color:var(--danger);border:1px solid rgba(255,59,48,.3)}
+.token-prompt{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:24px;text-align:center}
+.token-prompt h3{margin-bottom:12px}
+.token-prompt input{width:100%;padding:12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg);color:var(--text);font-family:inherit;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -51,31 +51,16 @@
 
 <main class="admin-content">
   
-  <div class="config-section">
-    <h3>🔑 Configuración GitHub</h3>
-    <div class="form-group">
-      <label>Usuario GitHub</label>
-      <input type="text" id="gh-user" placeholder="ZulRi-04">
-    </div>
-    <div class="form-group">
-      <label>Repositorio</label>
-      <input type="text" id="gh-repo" placeholder="zulri-supermarket">
-    </div>
-    <div class="form-group">
-      <label>Rama</label>
-      <input type="text" id="gh-branch" placeholder="main">
-    </div>
-    <div class="form-group">
-      <label>Token Personal (GitHub Settings → Developer Settings → Personal Access Tokens)</label>
-      <input type="password" id="gh-token" placeholder="github_pat_...">
-    </div>
-    <button class="btn oro" id="save-config">💾 Guardar Configuración</button>
-    <div id="config-status"></div>
+  <div id="token-section" class="token-prompt" hidden>
+    <h3>🔑 Primer uso: ingresa tu token de GitHub</h3>
+    <p class="muted" style="margin-bottom:16px;font-size:.9rem">Ve a GitHub → Settings → Developer Settings → Personal Access Tokens → Generate new token (scope: repo)</p>
+    <input type="password" id="gh-token" placeholder="github_pat_...">
+    <button class="btn oro" id="save-token">Guardar</button>
   </div>
 
-  <div class="config-section">
-    <h3>➕ Agregar / Editar Producto</h3>
+  <div id="admin-interface" hidden>
     <div class="product-form">
+      <h3 style="margin-bottom:16px" id="form-title">➕ Agregar Producto</h3>
       <input type="hidden" id="edit-id">
       <div class="form-group">
         <label>Nombre del producto *</label>
@@ -124,17 +109,17 @@
         </div>
       </div>
       <div style="display:flex;gap:12px;margin-top:20px">
-        <button class="btn oro" id="save-product" style="flex:1">💾 Guardar Producto</button>
+        <button class="btn oro" id="save-product" style="flex:1">💾 Guardar</button>
         <button class="btn ghost" id="cancel-edit" style="flex:1">Cancelar</button>
       </div>
       <div id="product-status"></div>
     </div>
-  </div>
 
-  <div class="config-section">
-    <h3>📦 Productos Existentes</h3>
-    <div class="product-list" id="product-list">
-      <p class="muted">Cargando productos...</p>
+    <div>
+      <h3 style="margin-bottom:16px">📦 Productos</h3>
+      <div class="product-list" id="product-list">
+        <p class="muted">Cargando...</p>
+      </div>
     </div>
   </div>
 

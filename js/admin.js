@@ -1,33 +1,39 @@
-/* ZulRi Admin — Panel de administración */
+/* ZulRi Admin — Panel simplificado */
 (function() {
   'use strict';
   
+  // Configuración hardcodeada (oculta al usuario)
+  const CONFIG = {
+    user: 'ZulRi-04',
+    repo: 'zulri-supermarket',
+    branch: 'main'
+  };
+  
   let products = [];
   let currentImage = null;
+  let authToken = localStorage.getItem('zulri_admin_token') || '';
   
-  // Cargar configuración guardada
-  function loadConfig() {
-    const config = JSON.parse(localStorage.getItem('zulri_admin_config') || '{}');
-    if (config.user) document.getElementById('gh-user').value = config.user;
-    if (config.repo) document.getElementById('gh-repo').value = config.repo;
-    if (config.branch) document.getElementById('gh-branch').value = config.branch;
-    if (config.token) document.getElementById('gh-token').value = config.token;
+  // Verificar token
+  function checkToken() {
+    if (!authToken) {
+      document.getElementById('token-section').hidden = false;
+      document.getElementById('admin-interface').hidden = true;
+    } else {
+      document.getElementById('token-section').hidden = true;
+      document.getElementById('admin-interface').hidden = false;
+      loadProducts();
+    }
   }
   
-  // Guardar configuración
-  document.getElementById('save-config').addEventListener('click', () => {
-    const config = {
-      user: document.getElementById('gh-user').value.trim(),
-      repo: document.getElementById('gh-repo').value.trim(),
-      branch: document.getElementById('gh-branch').value.trim(),
-      token: document.getElementById('gh-token').value.trim()
-    };
-    localStorage.setItem('zulri_admin_config', JSON.stringify(config));
-    showStatus('config-status', '✓ Configuración guardada', 'success');
-    loadProducts();
+  // Guardar token
+  document.getElementById('save-token').addEventListener('click', () => {
+    authToken = document.getElementById('gh-token').value.trim();
+    if (!authToken) return;
+    localStorage.setItem('zulri_admin_token', authToken);
+    checkToken();
   });
   
-  // Mostrar mensaje de estado
+  // Mostrar mensaje
   function showStatus(elementId, message, type) {
     const el = document.getElementById(elementId);
     el.className = 'status-msg ' + type;
@@ -35,17 +41,11 @@
     setTimeout(() => { el.textContent = ''; el.className = ''; }, 5000);
   }
   
-  // Cargar productos desde GitHub
+  // Cargar productos
   async function loadProducts() {
-    const config = JSON.parse(localStorage.getItem('zulri_admin_config') || '{}');
-    if (!config.token) {
-      document.getElementById('product-list').innerHTML = '<p class="muted">Configura tu token de GitHub primero.</p>';
-      return;
-    }
-    
     try {
-      const response = await fetch(`https://api.github.com/repos/${config.user}/${config.repo}/contents/data/products.json?ref=${config.branch}`, {
-        headers: { 'Authorization': `token ${config.token}` }
+      const response = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json?ref=${CONFIG.branch}`, {
+        headers: { 'Authorization': `token ${authToken}` }
       });
       
       if (!response.ok) throw new Error('Error al cargar');
@@ -57,21 +57,21 @@
       
       renderProductList();
     } catch (error) {
-      document.getElementById('product-list').innerHTML = '<p class="muted">Error al cargar productos. Verifica tu configuración.</p>';
+      document.getElementById('product-list').innerHTML = '<p class="muted">Error al cargar. Verifica tu token.</p>';
       console.error(error);
     }
   }
   
-  // Renderizar lista de productos
+  // Renderizar lista
   function renderProductList() {
     const list = document.getElementById('product-list');
     if (products.length === 0) {
-      list.innerHTML = '<p class="muted">No hay productos aún.</p>';
+      list.innerHTML = '<p class="muted">No hay productos.</p>';
       return;
     }
     
     list.innerHTML = products.map((p, i) => `
-      <div class="product-item" data-index="${i}">
+      <div class="product-item">
         <div class="product-thumb">
           ${p.foto ? `<img src="${p.foto}" alt="${p.nombre}">` : '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>'}
         </div>
@@ -87,10 +87,11 @@
     `).join('');
   }
   
-  // Editar producto
+  // Editar
   window.editProduct = function(index) {
     const p = products[index];
     document.getElementById('edit-id').value = index;
+    document.getElementById('form-title').textContent = '✏️ Editar Producto';
     document.getElementById('prod-name').value = p.nombre;
     document.getElementById('prod-price').value = p.precio;
     document.getElementById('prod-old-price').value = p.precio_anterior || '';
@@ -109,17 +110,17 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   
-  // Eliminar producto
+  // Eliminar
   window.deleteProduct = async function(index) {
     if (!confirm('¿Eliminar este producto?')) return;
-    
     products.splice(index, 1);
     await saveProducts();
   };
   
-  // Cancelar edición
+  // Cancelar
   document.getElementById('cancel-edit').addEventListener('click', () => {
     document.getElementById('edit-id').value = '';
+    document.getElementById('form-title').textContent = '➕ Agregar Producto';
     document.getElementById('prod-name').value = '';
     document.getElementById('prod-price').value = '';
     document.getElementById('prod-old-price').value = '';
@@ -131,11 +132,10 @@
     document.getElementById('image-preview').innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
   });
   
-  // Manejar selección de imagen
+  // Imagen
   document.getElementById('prod-image').addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    
     const reader = new FileReader();
     reader.onload = event => {
       currentImage = event.target.result;
@@ -178,28 +178,18 @@
     }
     
     await saveProducts();
-    
-    // Limpiar formulario
     document.getElementById('cancel-edit').click();
   });
   
-  // Guardar todos los productos en GitHub
+  // Guardar en GitHub
   async function saveProducts() {
-    const config = JSON.parse(localStorage.getItem('zulri_admin_config') || '{}');
-    if (!config.token) {
-      showStatus('product-status', '❌ Configura tu token primero', 'error');
-      return;
-    }
-    
     try {
-      // Obtener SHA actual del archivo
-      const getResponse = await fetch(`https://api.github.com/repos/${config.user}/${config.repo}/contents/data/products.json?ref=${config.branch}`, {
-        headers: { 'Authorization': `token ${config.token}` }
+      const getResponse = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json?ref=${CONFIG.branch}`, {
+        headers: { 'Authorization': `token ${authToken}` }
       });
       const getData = await getResponse.json();
       const sha = getData.sha;
       
-      // Crear contenido
       const content = JSON.stringify({
         tienda: {
           nombre: "ZulRi Supermarket",
@@ -214,32 +204,29 @@
       
       const encoded = btoa(unescape(encodeURIComponent(content)));
       
-      // Actualizar archivo
-      const putResponse = await fetch(`https://api.github.com/repos/${config.user}/${config.repo}/contents/data/products.json`, {
+      const putResponse = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json`, {
         method: 'PUT',
         headers: {
-          'Authorization': `token ${config.token}`,
+          'Authorization': `token ${authToken}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           message: 'Actualización desde panel admin',
           content: encoded,
           sha: sha,
-          branch: config.branch
+          branch: CONFIG.branch
         })
       });
       
       if (!putResponse.ok) throw new Error('Error al guardar');
       
-      showStatus('product-status', '✓ Producto guardado. Los cambios aparecerán en la web del cliente en ~1 minuto.', 'success');
+      showStatus('product-status', '✓ Guardado. Los cambios aparecen en la web del cliente en ~1 minuto.', 'success');
       renderProductList();
     } catch (error) {
-      showStatus('product-status', '❌ Error al guardar: ' + error.message, 'error');
+      showStatus('product-status', '❌ Error: ' + error.message, 'error');
       console.error(error);
     }
   }
   
-  // Inicializar
-  loadConfig();
-  loadProducts();
+  checkToken();
 })();
