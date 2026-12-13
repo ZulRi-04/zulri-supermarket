@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "licuadora-eko",
-      "nombre": "Licuadora EKO vaso de cristal",
-      "precio": 48,
-      "precio_anterior": null,
-      "categoria": "Cocina",
-      "descripcion": "Vaso de cristal resistente, varias velocidades.",
-      "foto": "",
-      "disponible": false,
-      "destacado": false
-    },
-    {
       "id": "lavadora-semi-8kg",
       "nombre": "Lavadora semiautomática 8 kg",
       "precio": 240,
