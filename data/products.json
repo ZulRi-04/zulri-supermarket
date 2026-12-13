@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "arrocera-saco-18",
-      "nombre": "Olla arrocera SACO 1.8 litros",
-      "precio": 36,
-      "precio_anterior": null,
-      "categoria": "Cocina",
-      "descripcion": "Arroz perfecto sin pegarse. Mantiene caliente.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "fogon-2-quemadores",
       "nombre": "Fogón de gas 2 quemadores",
       "precio": 38,
