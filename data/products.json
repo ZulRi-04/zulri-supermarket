@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "tv-smart-32",
-      "nombre": "TV Smart 32 pulgadas",
-      "precio": 145,
-      "precio_anterior": 160,
-      "categoria": "TV",
-      "descripcion": "Smart TV con WiFi y apps. Entrada HDMI y USB.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "panel-solar-100w",
       "nombre": "Panel solar 100W monocristalino",
       "precio": 95,
