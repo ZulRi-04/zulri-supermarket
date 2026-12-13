@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "fogon-2-quemadores",
-      "nombre": "Fogón de gas 2 quemadores",
-      "precio": 38,
-      "precio_anterior": 45,
-      "categoria": "Cocina",
-      "descripcion": "Dos quemadores de alta llama. Encendido manual.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "licuadora-eko",
       "nombre": "Licuadora EKO vaso de cristal",
       "precio": 48,
