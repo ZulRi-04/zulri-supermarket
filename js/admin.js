@@ -1,19 +1,13 @@
-/* ZulRi Admin — Panel simplificado */
+/* ZulRi Admin — Panel simplificado (fotos como archivos reales) */
 document.addEventListener('DOMContentLoaded', function() {
   'use strict';
-  
-  // Configuración hardcodeada (oculta al usuario)
-  const CONFIG = {
-    user: 'ZulRi-04',
-    repo: 'zulri-supermarket',
-    branch: 'main'
-  };
-  
+
+  const CONFIG = { user: 'ZulRi-04', repo: 'zulri-supermarket', branch: 'main' };
+
   let products = [];
-  let currentImage = null;
+  let currentImage = null; // dataURL (preview) o URL ya subida
   let authToken = localStorage.getItem('zulri_admin_token') || '';
-  
-  // Referencias a elementos
+
   const tokenSection = document.getElementById('token-section');
   const adminInterface = document.getElementById('admin-interface');
   const ghTokenInput = document.getElementById('gh-token');
@@ -32,8 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const cancelEditBtn = document.getElementById('cancel-edit');
   const productList = document.getElementById('product-list');
   const productStatus = document.getElementById('product-status');
-  
-  // Verificar token
+
   function checkToken() {
     if (!authToken) {
       if (tokenSection) tokenSection.hidden = false;
@@ -44,8 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
       loadProducts();
     }
   }
-  
-  // Guardar token
+
   if (saveTokenBtn) {
     saveTokenBtn.addEventListener('click', () => {
       authToken = ghTokenInput.value.trim();
@@ -54,44 +46,33 @@ document.addEventListener('DOMContentLoaded', function() {
       checkToken();
     });
   }
-  
-  // Mostrar mensaje
+
   function showStatus(message, type) {
     if (!productStatus) return;
     productStatus.className = 'status-msg ' + type;
     productStatus.textContent = message;
     setTimeout(() => { productStatus.textContent = ''; productStatus.className = ''; }, 5000);
   }
-  
-  // Cargar productos
+
   async function loadProducts() {
     try {
       const response = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json?ref=${CONFIG.branch}`, {
         headers: { 'Authorization': `token ${authToken}` }
       });
-      
       if (!response.ok) throw new Error('Error al cargar');
-      
       const data = await response.json();
-      const content = atob(data.content);
-      const json = JSON.parse(content);
+      const json = JSON.parse(atob(data.content));
       products = json.productos || [];
-      
       renderProductList();
     } catch (error) {
       if (productList) productList.innerHTML = '<p class="muted">Error al cargar. Verifica tu token.</p>';
       console.error(error);
     }
   }
-  
-  // Renderizar lista
+
   function renderProductList() {
     if (!productList) return;
-    if (products.length === 0) {
-      productList.innerHTML = '<p class="muted">No hay productos.</p>';
-      return;
-    }
-    
+    if (products.length === 0) { productList.innerHTML = '<p class="muted">No hay productos.</p>'; return; }
     productList.innerHTML = products.map((p, i) => `
       <div class="product-item">
         <div class="product-thumb">
@@ -107,20 +88,12 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
     `).join('');
-    
-    // Attach events
-    productList.querySelectorAll('[data-edit]').forEach(btn => {
-      btn.addEventListener('click', () => editProduct(parseInt(btn.dataset.edit)));
-    });
-    productList.querySelectorAll('[data-delete]').forEach(btn => {
-      btn.addEventListener('click', () => deleteProduct(parseInt(btn.dataset.delete)));
-    });
+    productList.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editProduct(parseInt(b.dataset.edit))));
+    productList.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', () => deleteProduct(parseInt(b.dataset.delete))));
   }
-  
-  // Editar
+
   function editProduct(index) {
-    const p = products[index];
-    if (!p) return;
+    const p = products[index]; if (!p) return;
     editIdInput.value = index;
     if (formTitle) formTitle.textContent = '✏️ Editar Producto';
     prodName.value = p.nombre;
@@ -129,7 +102,6 @@ document.addEventListener('DOMContentLoaded', function() {
     prodCategory.value = p.categoria;
     prodAvailable.value = p.disponible.toString();
     prodDesc.value = p.descripcion || '';
-    
     if (p.foto) {
       currentImage = p.foto;
       imagePreview.innerHTML = `<img src="${p.foto}" alt="${p.nombre}">`;
@@ -137,49 +109,54 @@ document.addEventListener('DOMContentLoaded', function() {
       currentImage = null;
       imagePreview.innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
     }
-    
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  
-  // Eliminar
+
   async function deleteProduct(index) {
     if (!confirm('¿Eliminar este producto?')) return;
     products.splice(index, 1);
     await saveProducts();
   }
-  
-  // Cancelar
+
   if (cancelEditBtn) {
     cancelEditBtn.addEventListener('click', () => {
       editIdInput.value = '';
       if (formTitle) formTitle.textContent = '➕ Agregar Producto';
-      prodName.value = '';
-      prodPrice.value = '';
-      prodOldPrice.value = '';
-      prodCategory.value = '';
-      prodAvailable.value = 'true';
-      prodDesc.value = '';
-      prodImage.value = '';
-      currentImage = null;
+      prodName.value = ''; prodPrice.value = ''; prodOldPrice.value = '';
+      prodCategory.value = ''; prodAvailable.value = 'true'; prodDesc.value = '';
+      prodImage.value = ''; currentImage = null;
       imagePreview.innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
     });
   }
-  
-  // Imagen
+
   if (prodImage) {
     prodImage.addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = event => {
-        currentImage = event.target.result;
+      reader.onload = ev => {
+        currentImage = ev.target.result;
         imagePreview.innerHTML = `<img src="${currentImage}" alt="Preview">`;
       };
       reader.readAsDataURL(file);
     });
   }
-  
-  // Guardar producto
+
+  // Subir la foto como archivo real a images/ y devolver su URL
+  async function uploadImage(dataUrl, filename) {
+    const base64 = dataUrl.split(',')[1];
+    const path = 'images/' + filename;
+    let sha = null;
+    const getRes = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}`, { headers: { 'Authorization': `token ${authToken}` } });
+    if (getRes.ok) { const d = await getRes.json(); sha = d.sha; }
+    const body = { message: 'Subir foto ' + filename, content: base64, branch: CONFIG.branch };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/${path}`, {
+      method: 'PUT', headers: { 'Authorization': `token ${authToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    if (!putRes.ok) throw new Error('No se pudo subir la foto');
+    return `https://raw.githubusercontent.com/${CONFIG.user}/${CONFIG.repo}/${CONFIG.branch}/${path}`;
+  }
+
   if (saveProductBtn) {
     saveProductBtn.addEventListener('click', async () => {
       const name = prodName.value.trim();
@@ -189,74 +166,41 @@ document.addEventListener('DOMContentLoaded', function() {
       const available = prodAvailable.value === 'true';
       const desc = prodDesc.value.trim();
       const editId = editIdInput.value;
-      
-      if (!name || !price || !category) {
-        showStatus('❌ Completa nombre, precio y categoría', 'error');
-        return;
+
+      if (!name || !price || !category) { showStatus('❌ Completa nombre, precio y categoría', 'error'); return; }
+
+      const id = editId ? products[editId].id : 'prod-' + Date.now();
+      let fotoUrl = '';
+      if (currentImage && currentImage.startsWith('data:')) {
+        showStatus('⏳ Subiendo foto...', 'success');
+        try { fotoUrl = await uploadImage(currentImage, id + '.jpg'); }
+        catch (e) { showStatus('❌ Error subiendo foto: ' + e.message, 'error'); return; }
+      } else if (currentImage) {
+        fotoUrl = currentImage;
       }
-      
-      const product = {
-        id: editId ? products[editId].id : 'prod-' + Date.now(),
-        nombre: name,
-        precio: price,
-        precio_anterior: oldPrice,
-        categoria: category,
-        descripcion: desc,
-        foto: currentImage || '',
-        disponible: available,
-        destacado: false
-      };
-      
-      if (editId) {
-        products[editId] = product;
-      } else {
-        products.push(product);
-      }
-      
+
+      const product = { id, nombre: name, precio: price, precio_anterior: oldPrice, categoria: category, descripcion: desc, foto: fotoUrl, disponible: available, destacado: false };
+      if (editId) products[editId] = product; else products.push(product);
       await saveProducts();
       cancelEditBtn.click();
     });
   }
-  
-  // Guardar en GitHub
+
   async function saveProducts() {
     try {
-      const getResponse = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json?ref=${CONFIG.branch}`, {
-        headers: { 'Authorization': `token ${authToken}` }
-      });
+      const getResponse = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json?ref=${CONFIG.branch}`, { headers: { 'Authorization': `token ${authToken}` } });
       const getData = await getResponse.json();
       const sha = getData.sha;
-      
       const content = JSON.stringify({
-        tienda: {
-          nombre: "ZulRi Supermarket",
-          eslogan: "Electrodomésticos y más, con entrega en Guanajay y Artemisa",
-          whatsapp: "5353745048",
-          ubicacion: "Guanajay, Artemisa - Domicilio y recogida",
-          horario: "Lunes a Sábado - 9:00 am a 6:00 pm",
-          tasa_cup: 0
-        },
+        tienda: { nombre: "ZulRi Supermarket", eslogan: "Electrodomésticos y más, con entrega en Guanajay y Artemisa", whatsapp: "5353745048", ubicacion: "Guanajay, Artemisa - Domicilio y recogida", horario: "Lunes a Sábado - 9:00 am a 6:00 pm", tasa_cup: 0 },
         productos: products
       }, null, 2);
-      
       const encoded = btoa(unescape(encodeURIComponent(content)));
-      
       const putResponse = await fetch(`https://api.github.com/repos/${CONFIG.user}/${CONFIG.repo}/contents/data/products.json`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `token ${authToken}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: 'Actualización desde panel admin',
-          content: encoded,
-          sha: sha,
-          branch: CONFIG.branch
-        })
+        method: 'PUT', headers: { 'Authorization': `token ${authToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Actualización desde panel admin', content: encoded, sha: sha, branch: CONFIG.branch })
       });
-      
       if (!putResponse.ok) throw new Error('Error al guardar');
-      
       showStatus('✓ Guardado. Los cambios aparecen en la web del cliente en ~1 minuto.', 'success');
       renderProductList();
     } catch (error) {
@@ -264,6 +208,6 @@ document.addEventListener('DOMContentLoaded', function() {
       console.error(error);
     }
   }
-  
+
   checkToken();
 });
