@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "lavadora-semi-8kg",
-      "nombre": "Lavadora semiautomática 8 kg",
-      "precio": 240,
-      "precio_anterior": 265,
-      "categoria": "Lavado",
-      "descripcion": "Lavado y centrifugado. 8 kg de capacidad.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "tv-smart-32",
       "nombre": "TV Smart 32 pulgadas",
       "precio": 145,
