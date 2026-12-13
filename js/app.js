@@ -62,6 +62,7 @@
       const link = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
       const hwa = $('h-wa'); if (hwa) { hwa.href = link; hwa.hidden = false; }
       const fwa = $('f-wa'); if (fwa) { fwa.href = link; fwa.hidden = false; }
+      const flwa = $('float-wa'); if (flwa) { flwa.href = link; flwa.hidden = false; }
     }
     const ubic = $('f-ubic'); if (ubic) ubic.textContent = t.ubicacion || '';
     const horario = $('f-horario'); if (horario) horario.textContent = t.horario || '';
@@ -313,6 +314,31 @@
     t.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
+  }
+
+  // Botón compartir
+  const shareBtn = $('share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'ZulRi Supermarket',
+        text: 'Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          toast('🔗 Enlace copiado al portapapeles');
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          try { await navigator.clipboard.writeText(window.location.href); toast('🔗 Enlace copiado'); }
+          catch { toast('No se pudo compartir'); }
+        }
+      }
+    });
   }
 
   $('cart-btn').addEventListener('click', openCart);

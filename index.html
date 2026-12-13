@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=22">
+<link rel="stylesheet" href="css/styles.css?v=23">
 <style>
 .install-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
 .install-screen.hidden{display:none}
@@ -49,6 +49,9 @@
         <input type="checkbox" id="dark-toggle">
         <span class="toggle-slider"></span>
       </label>
+      <button class="share-btn" id="share-btn" title="Compartir">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button class="cart-btn" id="cart-btn">
         <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg>
         <span class="lbl">Carrito</span>
@@ -95,13 +98,23 @@
           <li>Coordinamos pago y entrega</li>
         </ol>
       </div>
+
+      <!-- Card flotante con info del hero -->
+      <div class="contacto-card float-card">
+        <p class="kicker" style="margin-bottom:8px">¡Bienvenido!</p>
+        <h3 style="margin-bottom:10px">ZulRi <span class="oro">Supermarket</span></h3>
+        <p style="color:var(--text-soft);font-size:.95rem;line-height:1.5;margin-bottom:16px">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn oro" href="#catalogo" style="flex:1;min-width:140px;padding:12px 20px;font-size:.9rem">Ver catálogo</a>
+          <a class="btn azul" id="float-wa" target="_blank" rel="noopener" hidden style="flex:1;min-width:140px;padding:12px 20px;font-size:.9rem">Pedir por WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="pie">
   <div class="wrap pie-in">
-    <span class="warn-sign">⚠️ Cuidado con los clavos</span>
     <span>ZulRi Supermarket · Guanajay, Artemisa</span>
   </div>
 </footer>
@@ -132,7 +145,7 @@
 
 </div>
 
-<script src="js/app.js?v=22"></script>
+<script src="js/app.js?v=23"></script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err)); }
 let deferredPrompt;
