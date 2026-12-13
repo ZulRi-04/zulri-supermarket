@@ -1,0 +1,15 @@
+{
+  "name": "ZulRi Admin Panel",
+  "short_name": "ZulRi Admin",
+  "description": "Panel de administracion privado de ZulRi Supermarket",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e8e8ed",
+  "theme_color": "#0071e3",
+  "orientation": "portrait",
+  "lang": "es",
+  "scope": "./",
+  "icons": [
+    { "src": "../logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

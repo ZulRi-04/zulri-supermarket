@@ -1,67 +1,30 @@
-const CACHE_NAME = 'zulri-v7';
-
+const CACHE_NAME = 'zulri-v8';
 const urlsToCache = [
   './',
   './index.html',
-  './admin.html',
-  './css/styles.css?v=15',
-  './js/app.js?v=15',
-  './js/admin.js?v=15',
+  './admin/index.html',
+  './admin/manifest.json',
+  './css/styles.css?v=16',
+  './js/app.js?v=16',
+  './js/admin.js?v=16',
   './data/products.json',
   './manifest.json',
-  './manifest-admin.json',
-  './logo.png',
-  './icon-512.png'
+  './logo.png'
 ];
-
 self.addEventListener('install', event => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
-      .catch(err => console.log('SW: error cacheando', err))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(urlsToCache)).catch(e => console.log('SW cache', e)));
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE_NAME).map(n => caches.delete(n)))).then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   const isHtml = event.request.mode === 'navigate';
   const isJson = url.pathname.includes('products.json');
-
   if (isHtml || isJson) {
-    event.respondWith(
-      fetch(event.request)
-        .then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
+    event.respondWith(fetch(event.request).then(r => { const c = r.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, c)); return r; }).catch(() => caches.match(event.request)));
   } else {
-    event.respondWith(
-      caches.match(event.request)
-        .then(cached => cached || fetch(event.request))
-    );
-  }
-});
-
-// Escuchar mensaje para forzar actualización
-self.addEventListener('message', event => {
-  if (event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-    self.clients.matchAll().then(clients => {
-      clients.forEach(client => client.postMessage('RELOAD'));
-    });
+    event.respondWith(caches.match(event.request).then(c => c || fetch(event.request)));
   }
 });
