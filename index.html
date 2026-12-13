@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=21">
+<link rel="stylesheet" href="css/styles.css?v=22">
 <style>
 .install-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
 .install-screen.hidden{display:none}
@@ -101,7 +101,8 @@
 
 <footer class="pie">
   <div class="wrap pie-in">
-    <span>© <span id="year"></span> ZulRi Supermarket · Guanajay, Artemisa</span>
+    <span class="warn-sign">⚠️ Cuidado con los clavos</span>
+    <span>ZulRi Supermarket · Guanajay, Artemisa</span>
   </div>
 </footer>
 
@@ -131,7 +132,7 @@
 
 </div>
 
-<script src="js/app.js?v=21"></script>
+<script src="js/app.js?v=22"></script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err)); }
 let deferredPrompt;

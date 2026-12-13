@@ -6,7 +6,6 @@
   let cart = JSON.parse(localStorage.getItem('zulri_cart') || '{}');
   let dQty = 1, dId = null, lastFocus = null, undoCart = null;
 
-  // Modo oscuro
   const savedDark = localStorage.getItem('zulri_dark_mode') === 'true';
   if (savedDark) applyDark(true);
   const darkToggle = $('dark-toggle');
@@ -24,6 +23,7 @@
       root.style.setProperty('--bg-soft', '#0f1525');
       root.style.setProperty('--bg-card', '#141c2e');
       root.style.setProperty('--bg-elevated', '#1a2440');
+      root.style.setProperty('--header-bg', 'rgba(15,21,37,.85)');
       root.style.setProperty('--text', '#f1f5f9');
       root.style.setProperty('--text-soft', '#cbd5e1');
       root.style.setProperty('--text-muted', '#94a3b8');
@@ -34,6 +34,7 @@
       root.style.setProperty('--bg-soft', '#f5f5f7');
       root.style.setProperty('--bg-card', '#f5f5f7');
       root.style.setProperty('--bg-elevated', '#e8e8ed');
+      root.style.setProperty('--header-bg', 'rgba(245,245,247,.85)');
       root.style.setProperty('--text', '#1d1d1f');
       root.style.setProperty('--text-soft', '#6e6e73');
       root.style.setProperty('--text-muted', '#86868b');
@@ -64,7 +65,6 @@
     }
     const ubic = $('f-ubic'); if (ubic) ubic.textContent = t.ubicacion || '';
     const horario = $('f-horario'); if (horario) horario.textContent = t.horario || '';
-    $('year').textContent = new Date().getFullYear();
   }
 
   function getPhotos(p) {
@@ -202,7 +202,6 @@
     const addBtn = $('d-add');
     if (addBtn) addBtn.addEventListener('click', () => { addToCart(dId, dQty, addBtn); closeDrawers(); });
 
-    // Carrusel dots
     const carousel = $('detail-carousel');
     const dots = $('detail-dots');
     if (carousel && dots && photos.length > 1) {
