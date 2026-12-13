@@ -1,5 +1,5 @@
 /* ZulRi Admin — Panel simplificado */
-(function() {
+document.addEventListener('DOMContentLoaded', function() {
   'use strict';
   
   // Configuración hardcodeada (oculta al usuario)
@@ -13,32 +13,54 @@
   let currentImage = null;
   let authToken = localStorage.getItem('zulri_admin_token') || '';
   
+  // Referencias a elementos
+  const tokenSection = document.getElementById('token-section');
+  const adminInterface = document.getElementById('admin-interface');
+  const ghTokenInput = document.getElementById('gh-token');
+  const saveTokenBtn = document.getElementById('save-token');
+  const formTitle = document.getElementById('form-title');
+  const editIdInput = document.getElementById('edit-id');
+  const prodName = document.getElementById('prod-name');
+  const prodPrice = document.getElementById('prod-price');
+  const prodOldPrice = document.getElementById('prod-old-price');
+  const prodCategory = document.getElementById('prod-category');
+  const prodAvailable = document.getElementById('prod-available');
+  const prodDesc = document.getElementById('prod-desc');
+  const prodImage = document.getElementById('prod-image');
+  const imagePreview = document.getElementById('image-preview');
+  const saveProductBtn = document.getElementById('save-product');
+  const cancelEditBtn = document.getElementById('cancel-edit');
+  const productList = document.getElementById('product-list');
+  const productStatus = document.getElementById('product-status');
+  
   // Verificar token
   function checkToken() {
     if (!authToken) {
-      document.getElementById('token-section').hidden = false;
-      document.getElementById('admin-interface').hidden = true;
+      if (tokenSection) tokenSection.hidden = false;
+      if (adminInterface) adminInterface.hidden = true;
     } else {
-      document.getElementById('token-section').hidden = true;
-      document.getElementById('admin-interface').hidden = false;
+      if (tokenSection) tokenSection.hidden = true;
+      if (adminInterface) adminInterface.hidden = false;
       loadProducts();
     }
   }
   
   // Guardar token
-  document.getElementById('save-token').addEventListener('click', () => {
-    authToken = document.getElementById('gh-token').value.trim();
-    if (!authToken) return;
-    localStorage.setItem('zulri_admin_token', authToken);
-    checkToken();
-  });
+  if (saveTokenBtn) {
+    saveTokenBtn.addEventListener('click', () => {
+      authToken = ghTokenInput.value.trim();
+      if (!authToken) return;
+      localStorage.setItem('zulri_admin_token', authToken);
+      checkToken();
+    });
+  }
   
   // Mostrar mensaje
-  function showStatus(elementId, message, type) {
-    const el = document.getElementById(elementId);
-    el.className = 'status-msg ' + type;
-    el.textContent = message;
-    setTimeout(() => { el.textContent = ''; el.className = ''; }, 5000);
+  function showStatus(message, type) {
+    if (!productStatus) return;
+    productStatus.className = 'status-msg ' + type;
+    productStatus.textContent = message;
+    setTimeout(() => { productStatus.textContent = ''; productStatus.className = ''; }, 5000);
   }
   
   // Cargar productos
@@ -57,20 +79,20 @@
       
       renderProductList();
     } catch (error) {
-      document.getElementById('product-list').innerHTML = '<p class="muted">Error al cargar. Verifica tu token.</p>';
+      if (productList) productList.innerHTML = '<p class="muted">Error al cargar. Verifica tu token.</p>';
       console.error(error);
     }
   }
   
   // Renderizar lista
   function renderProductList() {
-    const list = document.getElementById('product-list');
+    if (!productList) return;
     if (products.length === 0) {
-      list.innerHTML = '<p class="muted">No hay productos.</p>';
+      productList.innerHTML = '<p class="muted">No hay productos.</p>';
       return;
     }
     
-    list.innerHTML = products.map((p, i) => `
+    productList.innerHTML = products.map((p, i) => `
       <div class="product-item">
         <div class="product-thumb">
           ${p.foto ? `<img src="${p.foto}" alt="${p.nombre}">` : '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>'}
@@ -80,106 +102,121 @@
           <p>${p.precio} USD · ${p.categoria}</p>
         </div>
         <div class="product-actions">
-          <button class="btn azul btn-small" onclick="editProduct(${i})">✏️</button>
-          <button class="btn danger btn-small" onclick="deleteProduct(${i})">🗑</button>
+          <button class="btn azul btn-small" data-edit="${i}">✏️</button>
+          <button class="btn danger btn-small" data-delete="${i}">🗑</button>
         </div>
       </div>
     `).join('');
+    
+    // Attach events
+    productList.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => editProduct(parseInt(btn.dataset.edit)));
+    });
+    productList.querySelectorAll('[data-delete]').forEach(btn => {
+      btn.addEventListener('click', () => deleteProduct(parseInt(btn.dataset.delete)));
+    });
   }
   
   // Editar
-  window.editProduct = function(index) {
+  function editProduct(index) {
     const p = products[index];
-    document.getElementById('edit-id').value = index;
-    document.getElementById('form-title').textContent = '✏️ Editar Producto';
-    document.getElementById('prod-name').value = p.nombre;
-    document.getElementById('prod-price').value = p.precio;
-    document.getElementById('prod-old-price').value = p.precio_anterior || '';
-    document.getElementById('prod-category').value = p.categoria;
-    document.getElementById('prod-available').value = p.disponible.toString();
-    document.getElementById('prod-desc').value = p.descripcion || '';
+    if (!p) return;
+    editIdInput.value = index;
+    if (formTitle) formTitle.textContent = '✏️ Editar Producto';
+    prodName.value = p.nombre;
+    prodPrice.value = p.precio;
+    prodOldPrice.value = p.precio_anterior || '';
+    prodCategory.value = p.categoria;
+    prodAvailable.value = p.disponible.toString();
+    prodDesc.value = p.descripcion || '';
     
     if (p.foto) {
       currentImage = p.foto;
-      document.getElementById('image-preview').innerHTML = `<img src="${p.foto}" alt="${p.nombre}">`;
+      imagePreview.innerHTML = `<img src="${p.foto}" alt="${p.nombre}">`;
     } else {
       currentImage = null;
-      document.getElementById('image-preview').innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
+      imagePreview.innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
     }
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }
   
   // Eliminar
-  window.deleteProduct = async function(index) {
+  async function deleteProduct(index) {
     if (!confirm('¿Eliminar este producto?')) return;
     products.splice(index, 1);
     await saveProducts();
-  };
+  }
   
   // Cancelar
-  document.getElementById('cancel-edit').addEventListener('click', () => {
-    document.getElementById('edit-id').value = '';
-    document.getElementById('form-title').textContent = '➕ Agregar Producto';
-    document.getElementById('prod-name').value = '';
-    document.getElementById('prod-price').value = '';
-    document.getElementById('prod-old-price').value = '';
-    document.getElementById('prod-category').value = '';
-    document.getElementById('prod-available').value = 'true';
-    document.getElementById('prod-desc').value = '';
-    document.getElementById('prod-image').value = '';
-    currentImage = null;
-    document.getElementById('image-preview').innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
-  });
+  if (cancelEditBtn) {
+    cancelEditBtn.addEventListener('click', () => {
+      editIdInput.value = '';
+      if (formTitle) formTitle.textContent = '➕ Agregar Producto';
+      prodName.value = '';
+      prodPrice.value = '';
+      prodOldPrice.value = '';
+      prodCategory.value = '';
+      prodAvailable.value = 'true';
+      prodDesc.value = '';
+      prodImage.value = '';
+      currentImage = null;
+      imagePreview.innerHTML = '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5"/><path d="M14 26h36"/></svg>';
+    });
+  }
   
   // Imagen
-  document.getElementById('prod-image').addEventListener('change', e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = event => {
-      currentImage = event.target.result;
-      document.getElementById('image-preview').innerHTML = `<img src="${currentImage}" alt="Preview">`;
-    };
-    reader.readAsDataURL(file);
-  });
+  if (prodImage) {
+    prodImage.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = event => {
+        currentImage = event.target.result;
+        imagePreview.innerHTML = `<img src="${currentImage}" alt="Preview">`;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
   
   // Guardar producto
-  document.getElementById('save-product').addEventListener('click', async () => {
-    const name = document.getElementById('prod-name').value.trim();
-    const price = parseFloat(document.getElementById('prod-price').value);
-    const oldPrice = parseFloat(document.getElementById('prod-old-price').value) || null;
-    const category = document.getElementById('prod-category').value;
-    const available = document.getElementById('prod-available').value === 'true';
-    const desc = document.getElementById('prod-desc').value.trim();
-    const editId = document.getElementById('edit-id').value;
-    
-    if (!name || !price || !category) {
-      showStatus('product-status', '❌ Completa nombre, precio y categoría', 'error');
-      return;
-    }
-    
-    const product = {
-      id: editId ? products[editId].id : 'prod-' + Date.now(),
-      nombre: name,
-      precio: price,
-      precio_anterior: oldPrice,
-      categoria: category,
-      descripcion: desc,
-      foto: currentImage || '',
-      disponible: available,
-      destacado: false
-    };
-    
-    if (editId) {
-      products[editId] = product;
-    } else {
-      products.push(product);
-    }
-    
-    await saveProducts();
-    document.getElementById('cancel-edit').click();
-  });
+  if (saveProductBtn) {
+    saveProductBtn.addEventListener('click', async () => {
+      const name = prodName.value.trim();
+      const price = parseFloat(prodPrice.value);
+      const oldPrice = parseFloat(prodOldPrice.value) || null;
+      const category = prodCategory.value;
+      const available = prodAvailable.value === 'true';
+      const desc = prodDesc.value.trim();
+      const editId = editIdInput.value;
+      
+      if (!name || !price || !category) {
+        showStatus('❌ Completa nombre, precio y categoría', 'error');
+        return;
+      }
+      
+      const product = {
+        id: editId ? products[editId].id : 'prod-' + Date.now(),
+        nombre: name,
+        precio: price,
+        precio_anterior: oldPrice,
+        categoria: category,
+        descripcion: desc,
+        foto: currentImage || '',
+        disponible: available,
+        destacado: false
+      };
+      
+      if (editId) {
+        products[editId] = product;
+      } else {
+        products.push(product);
+      }
+      
+      await saveProducts();
+      cancelEditBtn.click();
+    });
+  }
   
   // Guardar en GitHub
   async function saveProducts() {
@@ -220,13 +257,13 @@
       
       if (!putResponse.ok) throw new Error('Error al guardar');
       
-      showStatus('product-status', '✓ Guardado. Los cambios aparecen en la web del cliente en ~1 minuto.', 'success');
+      showStatus('✓ Guardado. Los cambios aparecen en la web del cliente en ~1 minuto.', 'success');
       renderProductList();
     } catch (error) {
-      showStatus('product-status', '❌ Error: ' + error.message, 'error');
+      showStatus('❌ Error: ' + error.message, 'error');
       console.error(error);
     }
   }
   
   checkToken();
-})();
+});
