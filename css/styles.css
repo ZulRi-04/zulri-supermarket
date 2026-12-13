@@ -125,6 +125,9 @@ input,select,textarea{font-size:17px;font-family:inherit}
 .contacto-card b{color:var(--text);font-weight:600}
 .float-card{border:2px solid var(--accent);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
 .float-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-soft))}
+.float-section{padding:0 var(--pad);margin-top:-40px;margin-bottom:40px;position:relative;z-index:10}
+.float-card{background:var(--bg-card);border:2px solid var(--accent);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.float-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-soft))}
 .pie{border-top:1px solid var(--border);padding:32px 0;background:var(--bg-soft)}
 .pie-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:var(--text-muted);font-size:.85rem}
 

@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=23">
+<link rel="stylesheet" href="css/styles.css?v=24">
 <style>
 .install-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
 .install-screen.hidden{display:none}
@@ -75,6 +75,21 @@
     </div>
   </section>
 
+  <!-- Pantallita flotante debajo del hero -->
+  <section class="float-section">
+    <div class="wrap">
+      <div class="float-card">
+        <p class="kicker" style="margin-bottom:8px">¡Bienvenido!</p>
+        <h3 style="margin-bottom:10px">ZulRi <span class="oro">Supermarket</span></h3>
+        <p style="color:var(--text-soft);font-size:.95rem;line-height:1.5;margin-bottom:16px">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn oro" href="#catalogo" style="flex:1;min-width:140px;padding:12px 20px;font-size:.9rem">Ver catálogo</a>
+          <a class="btn azul" id="float-wa" target="_blank" rel="noopener" hidden style="flex:1;min-width:140px;padding:12px 20px;font-size:.9rem">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="catalogo" class="catalogo">
     <div class="wrap">
       <h2>Catálogo</h2>
@@ -97,17 +112,6 @@
           <li>Se abre WhatsApp con tu pedido listo</li>
           <li>Coordinamos pago y entrega</li>
         </ol>
-      </div>
-
-      <!-- Card flotante con info del hero -->
-      <div class="contacto-card float-card">
-        <p class="kicker" style="margin-bottom:8px">¡Bienvenido!</p>
-        <h3 style="margin-bottom:10px">ZulRi <span class="oro">Supermarket</span></h3>
-        <p style="color:var(--text-soft);font-size:.95rem;line-height:1.5;margin-bottom:16px">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn oro" href="#catalogo" style="flex:1;min-width:140px;padding:12px 20px;font-size:.9rem">Ver catálogo</a>
-          <a class="btn azul" id="float-wa" target="_blank" rel="noopener" hidden style="flex:1;min-width:140px;padding:12px 20px;font-size:.9rem">Pedir por WhatsApp</a>
-        </div>
       </div>
     </div>
   </section>
@@ -145,7 +149,7 @@
 
 </div>
 
-<script src="js/app.js?v=23"></script>
+<script src="js/app.js?v=24"></script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err)); }
 let deferredPrompt;
