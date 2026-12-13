@@ -9,9 +9,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZulRi Admin">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <link rel="manifest" href="manifest-admin.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -60,7 +57,6 @@
 </head>
 <body>
 
-<!-- Pantalla de instalación -->
 <div class="install-screen" id="install-screen">
   <img class="install-logo" src="logo.png" alt="ZulRi Admin">
   <h1 class="install-title">ZulRi <span style="color:var(--accent)">Admin</span></h1>
@@ -69,7 +65,6 @@
   <p class="install-hint" id="install-hint">Toca el botón para instalar la app en tu teléfono.</p>
 </div>
 
-<!-- App principal -->
 <div id="app-content" hidden>
 
 <header class="admin-header">
@@ -157,33 +152,10 @@
 
 <script src="js/admin.js?v=15"></script>
 <script>
-// PWA: Service Worker con actualización forzada
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=15').then(reg => {
-    // Forzar actualización inmediata si hay nueva versión
-    if (reg.waiting) {
-      reg.waiting.postMessage({type: 'SKIP_WAITING'});
-    }
-    reg.addEventListener('updatefound', () => {
-      const newWorker = reg.installing;
-      newWorker.addEventListener('statechange', () => {
-        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-          // Hay nueva versión, forzar recarga
-          newWorker.postMessage({type: 'SKIP_WAITING'});
-        }
-      });
-    });
-  }).catch(err => console.log('SW error:', err));
-  
-  // Escuchar mensaje del SW para recargar
-  navigator.serviceWorker.addEventListener('message', event => {
-    if (event.data === 'RELOAD') {
-      window.location.reload();
-    }
-  });
+  navigator.serviceWorker.register('sw.js?v=15').catch(err => console.log('SW error:', err));
 }
 
-// PWA: Instalación
 let deferredPrompt;
 const installBtn = document.getElementById('install-btn');
 const installScreen = document.getElementById('install-screen');
@@ -219,23 +191,6 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
   installScreen.classList.add('hidden');
   appContent.hidden = false;
 }
-
-// Forzar actualización al hacer pull-to-refresh
-let lastRefresh = Date.now();
-window.addEventListener('pageshow', event => {
-  if (event.persisted || (Date.now() - lastRefresh < 3000)) {
-    // Recarga forzada
-    if ('caches' in window) {
-      caches.keys().then(names => {
-        names.forEach(name => {
-          if (name.includes('zulri')) caches.delete(name);
-        });
-      });
-    }
-    window.location.reload();
-  }
-  lastRefresh = Date.now();
-});
 </script>
 </body>
 </html>
