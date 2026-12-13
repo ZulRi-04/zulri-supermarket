@@ -1,7 +1,7 @@
 {
-  "name": "ZulRi Admin",
+  "name": "ZulRi Admin Panel",
   "short_name": "ZulRi Admin",
-  "description": "Panel de administración de ZulRi Supermarket",
+  "description": "Panel de administración privado de ZulRi Supermarket",
   "start_url": "./admin.html",
   "display": "standalone",
   "background_color": "#e8e8ed",
@@ -11,5 +11,6 @@
   "scope": "./",
   "icons": [
     { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
-  ]
+  ],
+  "categories": ["business", "productivity"]
 }
