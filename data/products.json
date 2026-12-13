@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "olla-reina-6l",
-      "nombre": "Olla reina 6 litros",
-      "precio": 58,
-      "precio_anterior": 62,
-      "categoria": "Cocina",
-      "descripcion": "Multiuso: arroz, granos, carnes. 6 litros.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "arrocera-saco-18",
       "nombre": "Olla arrocera SACO 1.8 litros",
       "precio": 36,
