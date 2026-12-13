@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZulRi Supermarket</title>
 <meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.">
-<meta name="theme-color" content="#000000">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#0071e3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,23 +13,21 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=21">
 <style>
-.install-screen{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.install-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
 .install-screen.hidden{display:none}
-.install-logo{width:120px;height:120px;margin-bottom:36px;border-radius:28px;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.install-title{font-size:2.4rem;font-weight:700;color:#fff;margin-bottom:14px;letter-spacing:-.02em}
-.install-title .oro{color:#d4af37}
-.install-sub{color:#a0a0a0;font-size:1.05rem;margin-bottom:48px;max-width:360px;line-height:1.5}
-.install-btn{background:#d4af37;color:#000;border:0;border-radius:980px;padding:18px 48px;font-size:1.05rem;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 12px 40px rgba(212,175,55,.3);transition:all .3s ease}
+.install-logo{width:120px;height:120px;margin-bottom:36px;border-radius:28px;object-fit:cover;box-shadow:var(--shadow-lg)}
+.install-title{font-size:2.4rem;font-weight:700;color:var(--text);margin-bottom:14px;letter-spacing:-.02em}
+.install-sub{color:var(--text-soft);font-size:1.05rem;margin-bottom:48px;max-width:360px;line-height:1.5}
+.install-btn{background:var(--accent);color:#fff;border:0;border-radius:980px;padding:18px 48px;font-size:1.05rem;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 12px 40px rgba(0,113,227,.3);transition:all .3s ease}
 .install-btn:active{transform:scale(.96)}
 .install-btn:disabled{opacity:.4;cursor:not-allowed}
-.install-hint{color:#666;font-size:.85rem;margin-top:24px;max-width:320px;line-height:1.4}
+.install-hint{color:var(--text-muted);font-size:.85rem;margin-top:24px;max-width:320px;line-height:1.4}
 </style>
 </head>
 <body>
 
-<!-- Pantalla de instalación -->
 <div class="install-screen" id="install-screen">
   <img class="install-logo" src="logo.png" alt="ZulRi Supermarket">
   <h1 class="install-title">ZulRi <span class="oro">Supermarket</span></h1>
@@ -41,7 +36,6 @@
   <p class="install-hint" id="install-hint">Toca el botón para instalar la app en tu teléfono.</p>
 </div>
 
-<!-- App principal -->
 <div id="app-content" hidden>
 
 <header class="site-head">
@@ -50,11 +44,17 @@
       <img src="logo.png" class="brand-ico" alt="ZulRi">
       <span class="brand-txt"><strong>ZulRi</strong><em>Supermarket</em></span>
     </a>
-    <button class="cart-btn" id="cart-btn">
-      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg>
-      <span class="lbl">Carrito</span>
-      <span class="badge-count" id="cart-count" hidden>0</span>
-    </button>
+    <div style="display:flex;gap:10px;align-items:center">
+      <label class="toggle" title="Modo oscuro">
+        <input type="checkbox" id="dark-toggle">
+        <span class="toggle-slider"></span>
+      </label>
+      <button class="cart-btn" id="cart-btn">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg>
+        <span class="lbl">Carrito</span>
+        <span class="badge-count" id="cart-count" hidden>0</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -62,8 +62,8 @@
   <section id="inicio" class="hero">
     <div class="wrap">
       <p class="kicker">Guanajay · Artemisa · Cuba</p>
-<img src="logo.png" alt="ZulRi" style="width:100px;height:100px;border-radius:24px;margin:16px 0;object-fit:cover">
-<h1>ZulRi <span class="oro">Supermarket</span></h1>
+      <img src="logo.png" alt="ZulRi" style="width:100px;height:100px;border-radius:24px;margin:16px 0;object-fit:cover">
+      <h1>ZulRi <span class="oro">Supermarket</span></h1>
       <p class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
       <div class="hero-cta">
         <a class="btn oro" href="#catalogo">Ver catálogo</a>
@@ -131,47 +131,24 @@
 
 </div>
 
-<script src="js/app.js?v=13"></script>
+<script src="js/app.js?v=21"></script>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
-}
-
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err)); }
 let deferredPrompt;
 const installBtn = document.getElementById('install-btn');
 const installScreen = document.getElementById('install-screen');
 const appContent = document.getElementById('app-content');
 const installHint = document.getElementById('install-hint');
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  installBtn.disabled = false;
-  installBtn.textContent = '📲 Instalar aplicación';
-});
-
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.disabled = false; installBtn.textContent = '📲 Instalar aplicación'; });
 installBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) {
-    installHint.textContent = 'Para instalar: menú del navegador → "Agregar a pantalla de inicio" o "Instalar app".';
-    return;
-  }
+  if (!deferredPrompt) { installHint.textContent = 'Menú del navegador → "Agregar a pantalla de inicio".'; return; }
   deferredPrompt.prompt();
-  const choiceResult = await deferredPrompt.userChoice;
-  if (choiceResult.outcome === 'accepted') {
-    installBtn.textContent = '⏳ Instalando...';
-    installBtn.disabled = true;
-  }
+  const r = await deferredPrompt.userChoice;
+  if (r.outcome === 'accepted') { installBtn.textContent = '⏳ Instalando...'; installBtn.disabled = true; }
   deferredPrompt = null;
 });
-
-window.addEventListener('appinstalled', () => {
-  installScreen.innerHTML = `<div style="text-align:center"><img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:28px" alt="ZulRi"><h1 style="font-size:2.4rem;font-weight:700;color:#fff;margin-bottom:14px">✓ Aplicación instalada</h1><p style="color:#a0a0a0;font-size:1.05rem;max-width:360px;margin:0 auto 30px">Busca <b>ZulRi</b> en tu pantalla de inicio y ábrela desde ahí.</p><p style="color:#666;font-size:.85rem">Esta página ya no es necesaria. Puedes cerrarla.</p></div>`;
-});
-
-if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-  installScreen.classList.add('hidden');
-  appContent.hidden = false;
-}
+window.addEventListener('appinstalled', () => { installScreen.innerHTML = '<div style="text-align:center"><img src="logo.png" width="120" height="120" style="margin-bottom:30px;border-radius:28px"><h1 style="font-size:2.4rem;font-weight:700;color:var(--text);margin-bottom:14px">✓ Instalada</h1><p style="color:var(--text-soft);font-size:1.05rem;max-width:360px;margin:0 auto">Busca <b>ZulRi</b> en tu pantalla de inicio.</p></div>'; });
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { installScreen.classList.add('hidden'); appContent.hidden = false; }
 </script>
 </body>
 </html>
