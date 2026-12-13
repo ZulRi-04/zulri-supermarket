@@ -1,15 +1,16 @@
 {
   "name": "ZulRi Supermarket",
   "short_name": "ZulRi",
-  "description": "Electrodomesticos en Guanajay, Artemisa. Pide por WhatsApp.",
-  "start_url": "./",
+  "description": "Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.",
+  "start_url": "/zulri-supermarket/",
   "display": "standalone",
-  "background_color": "#05080f",
-  "theme_color": "#05080f",
+  "background_color": "#e8e8ed",
+  "theme_color": "#0071e3",
   "orientation": "portrait",
   "lang": "es",
-  "scope": "./",
+  "scope": "/zulri-supermarket/",
   "icons": [
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/zulri-supermarket/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-supermarket/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
   ]
 }

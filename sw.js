@@ -1,15 +1,12 @@
-const CACHE_NAME = 'zulri-v8';
+const CACHE_NAME = 'zulri-v9';
 const urlsToCache = [
-  './',
-  './index.html',
-  './admin/index.html',
-  './admin/manifest.json',
-  './css/styles.css?v=16',
-  './js/app.js?v=16',
-  './js/admin.js?v=16',
-  './data/products.json',
-  './manifest.json',
-  './logo.png'
+  '/zulri-supermarket/',
+  '/zulri-supermarket/index.html',
+  '/zulri-supermarket/manifest.json',
+  '/zulri-supermarket/css/styles.css?v=21',
+  '/zulri-supermarket/js/app.js?v=21',
+  '/zulri-supermarket/data/products.json',
+  '/zulri-supermarket/logo.png'
 ];
 self.addEventListener('install', event => {
   self.skipWaiting();
