@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "panel-solar-100w",
-      "nombre": "Panel solar 100W monocristalino",
-      "precio": 95,
-      "precio_anterior": null,
-      "categoria": "Energía",
-      "descripcion": "Alta eficiencia incluso con poca luz.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "bateria-lifepo4-100ah",
       "nombre": "Batería de litio LiFePO4 12V 100Ah",
       "precio": 350,
