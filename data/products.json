@@ -9,17 +9,6 @@
   },
   "productos": [
     {
-      "id": "ventilador-recargable-16",
-      "nombre": "Ventilador recargable 16\" con luz LED",
-      "precio": 68,
-      "precio_anterior": 78,
-      "categoria": "Climatización",
-      "descripcion": "Batería de larga duración. Ideal para apagones.",
-      "foto": "",
-      "disponible": true,
-      "destacado": false
-    },
-    {
       "id": "nevera-milexus-42",
       "nombre": "Nevera horizontal Milexus 4.2 pies",
       "precio": 295,
