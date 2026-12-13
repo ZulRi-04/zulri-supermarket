@@ -2,14 +2,14 @@
   "name": "ZulRi Admin Panel",
   "short_name": "ZulRi Admin",
   "description": "Panel de administracion privado de ZulRi Supermarket",
-  "start_url": "./",
+  "start_url": "/zulri-supermarket/admin/",
   "display": "standalone",
   "background_color": "#e8e8ed",
   "theme_color": "#0071e3",
   "orientation": "portrait",
   "lang": "es",
-  "scope": "./",
+  "scope": "/zulri-supermarket/admin/",
   "icons": [
-    { "src": "../logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/zulri-supermarket/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
