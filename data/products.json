@@ -54,12 +54,12 @@
     },
     {
       "id": "prod-1797265858227",
-      "nombre": "Esto mismo",
-      "precio": 556,
+      "nombre": "Planta Eléctrica",
+      "precio": 60,
       "precio_anterior": null,
-      "categoria": "Lavado",
+      "categoria": "Energía",
       "disponible": true,
-      "descripcion": "Wkfndnwn",
+      "descripcion": "Planta eléctrica de gasolina 900w marca jmd azul, de uso en perfecto estado",
       "fotos": [
         "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265853406-0.jpg"
       ],
