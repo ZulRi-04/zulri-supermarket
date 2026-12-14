@@ -14,7 +14,7 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>if(localStorage.getItem('zulri_dark_mode')==='true')document.documentElement.classList.add('dark');</script>
-<link rel="stylesheet" href="css/styles.css?v=80">
+<link rel="stylesheet" href="css/styles.css?v=81">
 </head>
 <body>
 <div class="ambient"><div class="mesh"></div><div class="glow"></div><div class="glow"></div><div class="glow"></div></div>
@@ -90,47 +90,14 @@
         <p class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
         <div class="hero-cta">
           <a class="btn oro" href="#catalogo">Ver catálogo</a>
-          <a class="btn wa" id="h-wa" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="wrap">
-      <div class="panel-card">
-        <h2>¿Qué se te está acabando en casa?</h2>
-        <p class="panel-sub" id="panel-sub">Catálogo · cargando…</p>
-        <div class="stats">
-          <div class="stat"><div class="lb">Productos</div><div class="vl" id="stat-total">—</div><div class="sb" id="stat-total-sb">en catálogo</div></div>
-          <div class="stat"><div class="lb">Categorías</div><div class="vl sky" id="stat-cats">—</div><div class="sb">para explorar</div></div>
-          <div class="stat"><div class="lb">Disponibles</div><div class="vl mint" id="stat-disp">—</div><div class="sb" id="stat-disp-sb">listos para entrega</div></div>
-          <div class="stat"><div class="lb">Agotados</div><div class="vl" id="stat-agot">—</div><div class="sb">reponemos pronto</div></div>
-          <div class="stat"><div class="lb">Precio desde</div><div class="vl" id="stat-desde">—</div><div class="sb">USD</div></div>
-          <div class="stat"><div class="lb">Ahorro hasta</div><div class="vl mag" id="stat-ahorro">—</div><div class="sb" id="stat-ahorro-sb">en ofertas activas</div></div>
-        </div>
-        <div class="hr"></div>
-        <p class="panel-line" id="panel-line">Preparando el catálogo…</p>
-        <div class="hr"></div>
-        <div class="pills">
-          <div class="pill-field"><label for="q">Buscar producto</label><input type="search" id="q" placeholder="Nevera, split, olla…" autocomplete="off"></div>
-          <div class="pill-field"><label for="sort">Ordenar por</label>
-            <select id="sort">
-              <option value="recent">Novedades primero</option>
-              <option value="az">Nombre A–Z</option>
-              <option value="za">Nombre Z–A</option>
-              <option value="pl">Precio: menor primero</option>
-              <option value="ph">Precio: mayor primero</option>
-              <option value="off">Mayor descuento</option>
-            </select>
-          </div>
+          <a class="btn azul" id="h-wa" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 
   <section id="catalogo" class="catalogo">
-    <div class="wrap"><h2>Catálogo</h2><p class="lede" id="cat-lede">Explora nuestras categorías.</p></div>
+    <div class="wrap"><h2>Catálogo</h2><p class="lede">Explora nuestras categorías.</p></div>
     <div id="categorias-container"></div>
   </section>
 
@@ -139,7 +106,7 @@
       <h2>Contacto</h2>
       <p class="muted" id="f-ubic"></p>
       <p class="muted" id="f-horario"></p>
-      <a class="btn wa" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
+      <a class="btn oro" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
       <div class="contacto-card">
         <h3>¿Cómo comprar?</h3>
         <ol><li>Añade productos al carrito 🛒</li><li>Pulsa <b>Finalizar pedido</b></li><li>Se abre WhatsApp con tu pedido listo</li><li>Coordinamos pago y entrega</li></ol>
@@ -149,31 +116,6 @@
 </main>
 
 <footer class="pie"><div class="wrap pie-in"><span>ZulRi Supermarket · Guanajay, Artemisa</span></div></footer>
-
-<nav class="bnav" id="bnav" aria-label="Navegación principal">
-  <div class="bnav-in">
-    <a class="nitem on" id="nav-inicio" href="#inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Inicio</a>
-    <a class="nitem" id="nav-catalogo" href="#catalogo"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Catálogo</a>
-    <button class="nitem" id="nav-cart" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg>Carrito<span class="nbadge" id="nav-cart-count" hidden>0</span></button>
-    <a class="nitem wa" id="nav-wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5.6 0 1-.5 1-1l-1.4-.9-1 .7c-1-.5-1.9-1.4-2.4-2.4l.7-1L10.5 9c-.5 0-1 .4-1 1z" fill="currentColor"/></svg>WhatsApp</a>
-    <button class="nitem" id="nav-mas" type="button"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="18" cy="12" r="1.9" fill="currentColor"/></svg>Más</button>
-  </div>
-</nav>
-
-<div class="sheet-scrim" id="sheet-scrim" hidden></div>
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-in">
-    <div class="sheet-head">
-      <button class="backbtn" id="sheet-close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <strong>Más opciones</strong>
-    </div>
-    <button class="srow" id="sheet-contacto" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx">Contacto y horario<span>Dónde estamos y cómo comprar</span></span></button>
-    <button class="srow" id="sheet-share" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx">Compartir catálogo<span>Envía el enlace a quien quieras</span></span></button>
-    <button class="srow" id="sheet-refresh" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx">Actualizar aplicación<span>Recarga forzada sin caché</span></span></button>
-    <div class="srow" style="cursor:default"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx">Modo oscuro<span>Cielo de día o aurora de noche</span></span><label class="toggle"><input type="checkbox" id="sheet-dark"><span class="toggle-slider"></span></label></div>
-    <p class="sheet-note" id="sheet-note">ZulRi Supermarket · Guanajay, Artemisa</p>
-  </div>
-</div>
 
 <div class="scrim" id="scrim" hidden></div>
 
@@ -206,7 +148,7 @@
 <div class="toast" id="toast" hidden><span id="toast-msg"></span><button class="toast-act" id="toast-act" hidden></button></div>
 </div>
 
-<script src="js/app.js?v=80"></script>
+<script src="js/app.js?v=81"></script>
 <script>
 (function(){
 var KEY='client_pwa_installed',$=function(i){return document.getElementById(i);};
@@ -228,8 +170,7 @@ if(fx&&!fx.childElementCount){
   }
 }
 function themeMeta(){var m=$('meta-theme');if(m)m.setAttribute('content',document.documentElement.classList.contains('dark')?'#05080f':'#7fc9ef');}
-themeMeta();
-addEventListener('zulri:theme',themeMeta);
+themeMeta();addEventListener('zulri:theme',themeMeta);
 
 async function detect(){if(localStorage.getItem(KEY)==='1')return true;
   if(navigator.getInstalledRelatedApps){try{var a=await navigator.getInstalledRelatedApps();if(a&&a.length){localStorage.setItem(KEY,'1');return true;}}catch(e){}}return false;}
