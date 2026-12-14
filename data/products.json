@@ -51,6 +51,20 @@
       ],
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265033987-0.jpg",
       "destacado": false
+    },
+    {
+      "id": "prod-1797265858227",
+      "nombre": "Esto mismo",
+      "precio": 556,
+      "precio_anterior": null,
+      "categoria": "Lavado",
+      "disponible": true,
+      "descripcion": "Wkfndnwn",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265853406-0.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265853406-0.jpg",
+      "destacado": false
     }
   ]
 }
