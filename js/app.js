@@ -5,6 +5,8 @@
   let DATA = null;
   let cart = JSON.parse(localStorage.getItem('zulri_cart') || '{}');
   let dQty = 1, dId = null, lastFocus = null, undoCart = null;
+  let currentPhotos = [];
+  let currentPhotoIndex = 0;
 
   const savedDark = localStorage.getItem('zulri_dark_mode') === 'true';
   if (savedDark) applyDark(true);
@@ -62,7 +64,6 @@
       const link = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
       const hwa = $('h-wa'); if (hwa) { hwa.href = link; hwa.hidden = false; }
       const fwa = $('f-wa'); if (fwa) { fwa.href = link; fwa.hidden = false; }
-      const flwa = $('float-wa'); if (flwa) { flwa.href = link; flwa.hidden = false; }
     }
     const ubic = $('f-ubic'); if (ubic) ubic.textContent = t.ubicacion || '';
     const horario = $('f-horario'); if (horario) horario.textContent = t.horario || '';
@@ -155,6 +156,43 @@
     d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.4)',opacity:.6}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => d.remove();
   }
 
+  // Modal de foto
+  function openPhotoModal(photos, index) {
+    currentPhotos = photos;
+    currentPhotoIndex = index;
+    updatePhotoModal();
+    $('photo-modal').hidden = false;
+    document.body.classList.add('lock');
+  }
+
+  function closePhotoModal() {
+    $('photo-modal').hidden = true;
+    document.body.classList.remove('lock');
+    currentPhotos = [];
+    currentPhotoIndex = 0;
+  }
+
+  function updatePhotoModal() {
+    if (!currentPhotos.length) return;
+    $('photo-modal-img').src = currentPhotos[currentPhotoIndex];
+    $('photo-counter').textContent = (currentPhotoIndex + 1) + ' / ' + currentPhotos.length;
+    $('photo-prev').style.display = currentPhotoIndex > 0 ? '' : 'none';
+    $('photo-next').style.display = currentPhotoIndex < currentPhotos.length - 1 ? '' : 'none';
+  }
+
+  function photoPrev() {
+    if (currentPhotoIndex > 0) { currentPhotoIndex--; updatePhotoModal(); }
+  }
+
+  function photoNext() {
+    if (currentPhotoIndex < currentPhotos.length - 1) { currentPhotoIndex++; updatePhotoModal(); }
+  }
+
+  $('photo-modal-close').addEventListener('click', closePhotoModal);
+  $('photo-modal-overlay').addEventListener('click', closePhotoModal);
+  $('photo-prev').addEventListener('click', photoPrev);
+  $('photo-next').addEventListener('click', photoNext);
+
   function openDrawer(el) {
     lastFocus = document.activeElement;
     $('detail').hidden = true;
@@ -185,7 +223,7 @@
     let html = '';
     if (photos.length) {
       html += '<div class="detail-carousel" id="detail-carousel">';
-      photos.forEach(url => { html += '<img src="' + url + '" alt="' + p.nombre + '">'; });
+      photos.forEach((url, i) => { html += '<img src="' + url + '" alt="' + p.nombre + '" data-photo-idx="' + i + '">'; });
       html += '</div>';
       if (photos.length > 1) {
         html += '<div class="detail-dots" id="detail-dots">';
@@ -197,6 +235,14 @@
     }
     html += '<span class="d-cat">' + (p.categoria || '') + '</span><h3 class="d-name">' + p.nombre + '</h3><p class="d-desc">' + (p.descripcion || '') + '</p><div class="d-price">' + p.precio + ' USD' + (a > 0 ? '<span class="antes">' + p.precio_anterior + ' USD</span>' : '') + '</div><div><span class="pill ' + (p.disponible ? 'ok' : 'off') + '"><i></i>' + (p.disponible ? 'Disponible' : 'Agotado') + '</span></div><div class="d-acts"><div class="qty"><button class="qty-btn" data-dq="-1">−</button><span class="qty-val" id="d-qty">1</span><button class="qty-btn" data-dq="1">+</button></div><button class="btn oro" id="d-add" ' + (p.disponible ? '' : 'disabled') + '>' + (p.disponible ? 'Añadir al carrito 🛒' : 'No disponible') + '</button></div>';
     body.innerHTML = html;
+
+    // Click en fotos para abrir modal
+    body.querySelectorAll('.detail-carousel img').forEach(img => {
+      img.addEventListener('click', () => {
+        const idx = parseInt(img.dataset.photoIdx);
+        openPhotoModal(photos, idx);
+      });
+    });
 
     const qtyBtns = body.querySelectorAll('[data-dq]');
     qtyBtns.forEach(btn => btn.addEventListener('click', () => { dQty = Math.min(99, Math.max(1, dQty + parseInt(btn.dataset.dq))); $('d-qty').textContent = dQty; }));
@@ -320,18 +366,10 @@
   const shareBtn = $('share-btn');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
-      const shareData = {
-        title: 'ZulRi Supermarket',
-        text: 'Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.',
-        url: window.location.href
-      };
+      const shareData = { title: 'ZulRi Supermarket', text: 'Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.', url: window.location.href };
       try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else {
-          await navigator.clipboard.writeText(window.location.href);
-          toast('🔗 Enlace copiado al portapapeles');
-        }
+        if (navigator.share) { await navigator.share(shareData); }
+        else { await navigator.clipboard.writeText(window.location.href); toast('🔗 Enlace copiado al portapapeles'); }
       } catch (err) {
         if (err.name !== 'AbortError') {
           try { await navigator.clipboard.writeText(window.location.href); toast('🔗 Enlace copiado'); }
@@ -341,10 +379,35 @@
     });
   }
 
+  // Botón atrás del teléfono
+  let drawerWasOpen = false;
+  const _openDrawer = openDrawer;
+  openDrawer = function(el) {
+    drawerWasOpen = true;
+    history.pushState({drawer: true}, '');
+    _openDrawer(el);
+  };
+  const _closeDrawers = closeDrawers;
+  closeDrawers = function() {
+    drawerWasOpen = false;
+    _closeDrawers();
+  };
+  window.addEventListener('popstate', e => {
+    if (drawerWasOpen) {
+      e.preventDefault();
+      closeDrawers();
+    }
+  });
+
   $('cart-btn').addEventListener('click', openCart);
   $('scrim').addEventListener('click', closeDrawers);
   document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', closeDrawers));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('scrim').hidden) closeDrawers(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!$('photo-modal').hidden) closePhotoModal();
+      else if (!$('scrim').hidden) closeDrawers();
+    }
+  });
 
   loadCatalog();
 })();

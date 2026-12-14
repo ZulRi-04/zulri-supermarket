@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="css/styles.css?v=25">
+<link rel="stylesheet" href="css/styles.css?v=26">
 <style>
 .install-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
 .install-screen.hidden{display:none}
@@ -129,6 +129,20 @@
   <div class="drawer-foot" id="cart-foot"></div>
 </aside>
 
+<!-- Modal para ver foto en grande -->
+<div class="photo-modal" id="photo-modal" hidden>
+  <div class="photo-modal-overlay" id="photo-modal-overlay"></div>
+  <div class="photo-modal-box">
+    <button class="photo-modal-close" id="photo-modal-close" aria-label="Cerrar">✕</button>
+    <img id="photo-modal-img" src="" alt="Foto ampliada">
+    <div class="photo-modal-nav">
+      <button class="photo-modal-nav-btn" id="photo-prev">‹</button>
+      <span class="photo-modal-counter" id="photo-counter"></span>
+      <button class="photo-modal-nav-btn" id="photo-next">›</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden>
   <span id="toast-msg"></span>
   <button class="toast-act" id="toast-act" hidden></button>
@@ -136,7 +150,7 @@
 
 </div>
 
-<script src="js/app.js?v=25"></script>
+<script src="js/app.js?v=26"></script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err)); }
 let deferredPrompt;
