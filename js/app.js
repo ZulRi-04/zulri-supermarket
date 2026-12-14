@@ -1,4 +1,4 @@
-/* ZulRi Supermarket · catálogo, carrito, pedido, navegación y envío por WhatsApp */
+/* ZulRi Supermarket · catálogo, carrito, pedido, menú lateral y WhatsApp */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i);};
@@ -6,11 +6,12 @@ var UA=navigator.userAgent||'';
 var IS_IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var IS_ANDROID=/Android/i.test(UA);
 var USE_INTENT=IS_ANDROID&&!IS_IOS&&/Chrome\/\d/.test(UA);
+var HORARIO='Abierto toda la semana · 9:00 am a 6:00 pm';
 var MUNICIPIOS=['Artemisa','Alquízar','Bauta','Caimito','Candelaria','Guanajay','Güira de Melena','Mariel','San Antonio de los Baños','San Cristóbal','Bahía Honda'];
 var DATA=null,cart={},started=false;
 try{cart=JSON.parse(localStorage.getItem('zulri_cart')||'{}');}catch(e){cart={};}
 var dQty=1,dId=null,lastFocus=null,undoCart=null,curPhotos=[],curIdx=0;
-var cartView='list',drawerOpen=false,popGuard=0;
+var cartView='list',drawerOpen=false,menuOpen=false,popGuard=0,afterPop=null;
 var WA_NUM='',WA_HELLO='';
 
 var FLOAT_STYLE='position:absolute;top:10px;left:10px;z-index:30;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 8px 20px rgba(10,132,255,.45);cursor:pointer;opacity:1;visibility:visible;overflow:visible';
@@ -18,7 +19,11 @@ var PHOTO_STYLE='position:absolute;top:-14px;left:-14px;z-index:14;display:inlin
 var BACK_SVG='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="display:block;width:19px;height:19px;min-width:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var PH_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 26h36" stroke="currentColor" stroke-width="2"/></svg>';
 
-/* ---------- envío por WhatsApp ---------- */
+function goBack(){popGuard++;try{history.back();}catch(e){popGuard--;}}
+function goBackThen(fn){afterPop=fn;popGuard++;try{history.back();}catch(e){popGuard--;afterPop=null;if(fn)fn();}}
+function pushView(v){try{history.pushState({drawer:true,view:v},'');}catch(e){}}
+
+/* ---------- WhatsApp ---------- */
 function waLink(num,text){return 'https://wa.me/'+num+'?text='+encodeURIComponent(text||'');}
 function waIntent(num,text){
   var fallback=encodeURIComponent(waLink(num,text));
@@ -29,26 +34,62 @@ function openWhatsApp(num,text){
   if(!num){toast('La tienda no tiene WhatsApp configurado');return;}
   if(USE_INTENT){
     toast('Elige con cuál WhatsApp enviar');
-    try{location.href=waIntent(num,text);}
-    catch(e){window.open(waLink(num,text),'_blank','noopener');}
+    try{location.href=waIntent(num,text);}catch(e){window.open(waLink(num,text),'_blank','noopener');}
     return;
   }
   window.open(waLink(num,text),'_blank','noopener');
 }
 function bindWa(el,num,text){
   if(!el)return;
-  el.href=waLink(num,text);
-  el.hidden=false;
-  el.onclick=function(ev){
-    if(!USE_INTENT)return;
-    if(ev){ev.preventDefault();ev.stopPropagation();}
-    openWhatsApp(num,text);
-  };
+  el.href=waLink(num,text);el.hidden=false;
+  el.onclick=function(ev){if(!USE_INTENT)return;if(ev){ev.preventDefault();ev.stopPropagation();}openWhatsApp(num,text);};
 }
 
+/* ---------- horario ---------- */
+function isOpenNow(){var d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=9&&h<18;}
+function paintHours(){
+  var open=isOpenNow(),dot=$('open-dot'),lab=$('open-label'),sub=$('open-sub');
+  if(dot)dot.className='sm-dot '+(open?'on':'off');
+  if(lab)lab.textContent=open?'Abierto ahora':'Cerrado ahora';
+  if(sub)sub.textContent=open?'Cerramos a las 6:00 pm':'Abrimos a las 9:00 am';
+}
+
+/* ---------- menú lateral ---------- */
+function openMenu(){
+  if(menuOpen)return;
+  menuOpen=true;
+  $('menu-scrim').hidden=false;$('side-menu').hidden=false;
+  $('menu-btn').setAttribute('aria-expanded','true');
+  document.body.classList.add('lock');
+  paintHours();
+  try{history.pushState({menu:true},'');}catch(e){}
+  var c=$('menu-close');if(c)setTimeout(function(){try{c.focus();}catch(e){}},60);
+}
+function closeMenuSilent(){
+  if(!menuOpen)return;
+  menuOpen=false;
+  $('menu-scrim').hidden=true;$('side-menu').hidden=true;
+  $('menu-btn').setAttribute('aria-expanded','false');
+  if(!drawerOpen)document.body.classList.remove('lock');
+  var b=$('menu-btn');if(b)try{b.focus();}catch(e){}
+}
+function closeMenu(){
+  if(!menuOpen)return;
+  var has=history.state&&history.state.menu;
+  closeMenuSilent();
+  if(has)goBack();
+}
+function menuToCart(){
+  var has=history.state&&history.state.menu;
+  closeMenuSilent();
+  if(has)goBackThen(openCart);else openCart();
+}
+$('menu-btn').addEventListener('click',function(){if(menuOpen)closeMenu();else openMenu();});
+$('menu-close').addEventListener('click',closeMenu);
+$('menu-scrim').addEventListener('click',closeMenu);
+$('menu-cart').addEventListener('click',menuToCart);
+
 /* ---------- botones de atrás ---------- */
-function goBack(){popGuard++;try{history.back();}catch(e){popGuard--;}}
-function pushView(v){try{history.pushState({drawer:true,view:v},'');}catch(e){}}
 function mountFloat(drawerId,btnId,handler){
   var d=$(drawerId);if(!d)return;
   var b=$(btnId);
@@ -80,18 +121,22 @@ function fixBack(){
   var sc=$('scrim');if(sc)sc.style.zIndex='800';
   var pmw=$('photo-modal');if(pmw)pmw.style.zIndex='900';
   var hd=document.querySelector('.site-head');if(hd)hd.style.zIndex='40';
+  var ms=$('menu-scrim');if(ms)ms.style.zIndex='840';
+  var sm=$('side-menu');if(sm)sm.style.zIndex='860';
   var ts=$('toast');if(ts)ts.style.zIndex='950';
 }
 window.zulriFixBack=fixBack;
 
+/* ---------- tema ---------- */
 function setDark(d){
   document.documentElement.classList.toggle('dark',d);
   try{localStorage.setItem('zulri_dark_mode',d?'true':'false');}catch(e){}
   var t=$('dark-toggle');if(t)t.checked=d;
+  var s=$('dark-state');if(s)s.textContent=d?'Activado':'Desactivado';
   try{dispatchEvent(new Event('zulri:theme'));}catch(e){}
 }
 setDark(localStorage.getItem('zulri_dark_mode')==='true');
-$('dark-toggle').addEventListener('change',function(){setDark(this.checked);});
+$('dark-toggle').addEventListener('change',function(){setDark(this.checked);toast(this.checked?'Modo oscuro activado':'Modo oscuro desactivado');});
 
 function photosOf(p){if(Array.isArray(p.fotos)&&p.fotos.length)return p.fotos;if(typeof p.foto==='string'&&p.foto)return[p.foto];return[];}
 function offOf(p){return p.precio_anterior&&p.precio_anterior>p.precio?Math.round((1-p.precio/p.precio_anterior)*100):0;}
@@ -111,8 +156,9 @@ function renderStore(){
   WA_NUM=String(t.whatsapp||'').replace(/[^\d]/g,'');
   WA_HELLO='Hola '+(t.nombre||'ZulRi')+' 👋 Vengo de su catálogo web y quiero hacer un pedido.';
   if(WA_NUM){bindWa($('h-wa'),WA_NUM,WA_HELLO);bindWa($('f-wa'),WA_NUM,WA_HELLO);}
-  var u=$('f-ubic');if(u)u.textContent=t.ubicacion||'';
-  var h=$('f-horario');if(h)h.textContent=t.horario||'';
+  var u=$('f-ubic');if(u)u.textContent=t.ubicacion||'Guanajay, Artemisa · Domicilio y recogida';
+  var h=$('f-horario');if(h)h.textContent=HORARIO;
+  paintHours();
 }
 function renderCategorias(){
   var c=$('categorias-container');if(!c)return;
@@ -148,7 +194,11 @@ function clearCart(){
 }
 function units(){return Object.keys(cart).reduce(function(a,k){return a+cart[k];},0);}
 function total(){return Object.keys(cart).reduce(function(a,id){var p=DATA.productos.find(function(x){return x.id===id;});return a+(p?p.precio*cart[id]:0);},0);}
-function renderBadge(){var n=units(),b=$('cart-count');if(b){b.textContent=n;b.hidden=n===0;}}
+function renderBadge(){
+  var n=units();
+  var a=$('cart-count');if(a){a.textContent=n;a.hidden=n===0;}
+  var b=$('menu-cart-count');if(b){b.textContent=n;b.hidden=n===0;}
+}
 function fly(src){
   if(!src||!src.animate)return;
   var a=src.getBoundingClientRect(),b=$('cart-btn').getBoundingClientRect();
@@ -159,14 +209,8 @@ function fly(src){
 }
 
 function openPhotoModal(ph,i){curPhotos=ph;curIdx=i;paintPhoto();$('photo-modal').hidden=false;document.body.classList.add('lock');try{history.pushState({photo:true},'');}catch(e){}fixBack();}
-function closePhotoModal(){
-  $('photo-modal').hidden=true;
-  if($('scrim').hidden)document.body.classList.remove('lock');
-}
-function closePhotoByButton(){
-  closePhotoModal();
-  if(history.state&&history.state.photo)goBack();
-}
+function closePhotoModal(){$('photo-modal').hidden=true;if($('scrim').hidden&&!menuOpen)document.body.classList.remove('lock');}
+function closePhotoByButton(){closePhotoModal();if(history.state&&history.state.photo)goBack();}
 function paintPhoto(){
   $('photo-modal-img').src=curPhotos[curIdx];
   $('photo-counter').textContent=(curIdx+1)+' / '+curPhotos.length;
@@ -217,9 +261,7 @@ function openDetail(id){
   if(ph.length){
     h+='<div class="detail-carousel" id="detail-carousel">'+ph.map(function(u,i){return '<img src="'+u+'" alt="'+p.nombre+'" data-pi="'+i+'">';}).join('')+'</div>';
     if(ph.length>1)h+='<div class="detail-dots" id="detail-dots">'+ph.map(function(_,i){return '<span class="'+(i===0?'active':'')+'"></span>';}).join('')+'</div>';
-  }else{
-    h+='<div class="detail-ph">'+PH_SVG+'</div>';
-  }
+  }else{h+='<div class="detail-ph">'+PH_SVG+'</div>';}
   h+='<span class="d-cat">'+(p.categoria||'')+'</span><h3 class="d-name">'+p.nombre+'</h3><p class="d-desc">'+(p.descripcion||'')+'</p><div class="d-price">'+p.precio+' USD'+(a>0?'<span class="antes">'+p.precio_anterior+'</span>':'')+'</div><div><span class="pill '+(p.disponible?'ok':'off')+'"><i></i>'+(p.disponible?'Disponible':'Agotado')+'</span></div><div class="d-acts"><div class="qty"><button class="qty-btn" data-dq="-1">−</button><span class="qty-val" id="d-qty">1</span><button class="qty-btn" data-dq="1">+</button></div><button class="btn oro" id="d-add" '+(p.disponible?'':'disabled')+'>'+(p.disponible?'Añadir al carrito 🛒':'No disponible')+'</button></div>';
   b.innerHTML=h;
   b.querySelectorAll('.detail-carousel img').forEach(function(im){im.addEventListener('click',function(){openPhotoModal(ph,+im.dataset.pi);});});
@@ -262,7 +304,7 @@ function renderCheckout(b,f){
     '<div class="radios"><label class="radio"><input type="radio" name="ck-entrega" value="domicilio" checked> 🚚 Domicilio</label><label class="radio"><input type="radio" name="ck-entrega" value="recogida"> 🏬 Recogida</label></div>'+
     '<div id="ck-addr"><label class="field">Municipio *<select id="ck-muni">'+opts+'</select></label><label class="field">Dirección / referencia *<input id="ck-dir" value="'+(c.dir||'')+'" placeholder="Calle, número, entre calles, reparto…"></label></div>'+
     '<label class="field">Nota (opcional)<textarea id="ck-nota" rows="2" placeholder="Horario preferido, dudas…"></textarea></label>'+
-    '<p class="muted" style="font-size:.78rem">El pago se coordina contigo por WhatsApp.</p>';
+    '<p class="muted" style="font-size:.78rem">El pago se coordina contigo por WhatsApp. '+HORARIO+'.</p>';
   var t=Number(DATA.tienda.tasa_cup)||0;
   f.innerHTML='<div class="tot-row"><span class="muted">Total</span><span class="tot">'+total()+' USD</span></div>'+(t>0?'<div class="tot-row"><span class="muted">Aprox. en CUP</span><span class="muted">≈ '+Math.round(total()*t)+' CUP</span></div>':'')+'<button class="btn oro grande" id="ck-send">💬 Enviar pedido por WhatsApp</button>';
   $('ck-send').addEventListener('click',sendOrder);
@@ -312,7 +354,7 @@ function toast(msg,action){
   t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;},4200);
 }
 $('share-btn').addEventListener('click',function(){
-  var d={title:'ZulRi Supermarket',text:'Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.',url:location.href};
+  var d={title:'ZulRi Supermarket',text:'Electrodomésticos en Guanajay, Artemisa. Abierto toda la semana de 9:00 am a 6:00 pm.',url:location.href};
   if(navigator.share)navigator.share(d).catch(function(){});
   else navigator.clipboard.writeText(location.href).then(function(){toast('🔗 Enlace copiado');}).catch(function(){toast('No se pudo compartir');});
 });
@@ -324,21 +366,22 @@ $('hard-refresh').addEventListener('click',async function(){
   }catch(e){}
   var u=new URL(location.href);u.searchParams.set('_r',Date.now());location.replace(u.href);
 });
-function bindClose(){
-  document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){detailBack();};});
-}
+function bindClose(){document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){detailBack();};});}
 $('cart-btn').addEventListener('click',openCart);
 $('scrim').addEventListener('click',function(){if(cartView==='done')finishOrder(false);else detailBack();});
-bindClose();fixBack();
+bindClose();fixBack();paintHours();
 setTimeout(fixBack,300);setTimeout(fixBack,1200);
+setInterval(paintHours,30000);
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
   if(!$('photo-modal').hidden){closePhotoByButton();return;}
+  if(menuOpen){closeMenu();return;}
   if(drawerOpen)cartBack();
 });
 addEventListener('popstate',function(){
-  if(popGuard>0){popGuard--;return;}
+  if(popGuard>0){popGuard--;var f=afterPop;afterPop=null;if(f)f();return;}
   if(!$('photo-modal').hidden){closePhotoModal();return;}
+  if(menuOpen){closeMenuSilent();return;}
   if(drawerOpen){
     if(cartView==='done'){finishOrder(true);return;}
     if(cartView==='checkout'){cartView='list';renderCart();return;}

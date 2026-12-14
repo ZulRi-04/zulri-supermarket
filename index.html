@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZulRi Supermarket</title>
-<meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.">
+<meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Abierto toda la semana de 9:00 am a 6:00 pm. Pide por WhatsApp.">
 <meta name="theme-color" id="meta-theme" content="#7fc9ef">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,9 +14,9 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>if(localStorage.getItem('zulri_dark_mode')==='true')document.documentElement.classList.add('dark');</script>
-<link rel="stylesheet" href="css/styles.css?v=82">
+<link rel="stylesheet" href="css/styles.css?v=90">
 </head>
-<script src="backfix.js?v=1"></script></body>
+<body>
 <div class="ambient"><div class="mesh"></div><div class="glow"></div><div class="glow"></div><div class="glow"></div></div>
 <div id="fx"></div><div class="grain"></div>
 
@@ -70,15 +70,57 @@
 <div id="app" class="layer" hidden>
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="#inicio"><img src="logo.png" class="brand-ico" alt="ZulRi"><span class="brand-txt"><strong>ZulRi</strong><em>Supermarket</em></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+      <span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-bar"></span>
+    </button>
     <div class="head-tools">
-      <button class="iconbtn" id="hard-refresh" title="Actualizar aplicación" aria-label="Actualizar aplicación"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <label class="toggle" title="Modo oscuro"><input type="checkbox" id="dark-toggle"><span class="toggle-slider"></span></label>
-      <button class="iconbtn" id="share-btn" title="Compartir" aria-label="Compartir"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <button class="cart-btn" id="cart-btn" aria-label="Carrito"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg><span class="badge-count" id="cart-count" hidden>0</span></button>
+      <button class="cart-btn" id="cart-btn" type="button" aria-label="Carrito"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg><span class="badge-count" id="cart-count" hidden>0</span></button>
     </div>
   </div>
 </header>
+
+<div class="menu-scrim" id="menu-scrim" hidden></div>
+<aside class="side-menu" id="side-menu" hidden aria-label="Menú de la tienda">
+  <span class="sm-rail"></span>
+  <div class="sm-head">
+    <img src="logo.png" class="sm-logo" alt="ZulRi">
+    <span class="sm-brand"><strong>ZulRi</strong><em>Supermarket</em></span>
+    <button class="sm-close" id="menu-close" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <div class="sm-body">
+    <button class="sm-item" id="hard-refresh" type="button">
+      <span class="sm-ic"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="sm-tx"><strong>Actualizar aplicación</strong><span>Recarga forzada sin caché</span></span>
+    </button>
+
+    <div class="sm-item sm-row">
+      <span class="sm-ic"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="sm-tx"><strong>Modo oscuro</strong><span id="dark-state">Desactivado</span></span>
+      <label class="toggle"><input type="checkbox" id="dark-toggle"><span class="toggle-slider"></span></label>
+    </div>
+
+    <button class="sm-item" id="share-btn" type="button">
+      <span class="sm-ic"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="sm-tx"><strong>Compartir</strong><span>Envía el catálogo a quien quieras</span></span>
+    </button>
+
+    <div class="sm-hours">
+      <div class="sm-hours-top"><span class="sm-dot" id="open-dot"></span><strong id="open-label">Abierto ahora</strong></div>
+      <p class="sm-hours-main">Abierto toda la semana<br><b>9:00 am – 6:00 pm</b></p>
+      <span class="sm-hours-sub" id="open-sub">Cerramos a las 6:00 pm</span>
+      <span class="sm-place">Guanajay · Artemisa · Cuba</span>
+    </div>
+  </div>
+
+  <div class="sm-foot">
+    <button class="sm-cart" id="menu-cart" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg>
+      <span>Carrito</span>
+      <span class="sm-cart-count" id="menu-cart-count" hidden>0</span>
+    </button>
+  </div>
+</aside>
 
 <main>
   <section id="inicio" class="hero">
@@ -115,23 +157,17 @@
   </section>
 </main>
 
-<footer class="pie"><div class="wrap pie-in"><span>ZulRi Supermarket · Guanajay, Artemisa</span></div></footer>
+<footer class="pie"><div class="wrap pie-in"><span>ZulRi Supermarket · Guanajay, Artemisa · Abierto toda la semana 9:00 am – 6:00 pm</span></div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
 
 <aside class="drawer" id="detail" hidden>
-  <div class="drawer-head" id="detail-head" style="display:flex;align-items:center;gap:11px">
-    <button type="button" class="backbtn" id="detail-back" aria-label="Volver" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;flex:0 0 40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.38);cursor:pointer"><svg width="19" height="19" viewBox="0 0 24 24" style="display:block;width:19px;height:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <strong id="d-cat">Producto</strong>
-  </div>
+  <div class="drawer-head" id="detail-head"><strong id="d-cat">Producto</strong></div>
   <div class="drawer-body" id="d-body"></div>
 </aside>
 
 <aside class="drawer" id="cart" hidden>
-  <div class="drawer-head" id="cart-head" style="display:flex;align-items:center;gap:11px">
-    <button type="button" class="backbtn" id="cart-back" aria-label="Volver" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;flex:0 0 40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.38);cursor:pointer"><svg width="19" height="19" viewBox="0 0 24 24" style="display:block;width:19px;height:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <strong id="cart-title">🛒 Tu carrito</strong>
-  </div>
+  <div class="drawer-head" id="cart-head"><strong id="cart-title">🛒 Tu carrito</strong></div>
   <div class="drawer-body" id="cart-body"></div>
   <div class="drawer-foot" id="cart-foot"></div>
 </aside>
@@ -139,7 +175,7 @@
 <div class="photo-modal" id="photo-modal" hidden>
   <div class="photo-modal-overlay" id="photo-modal-overlay"></div>
   <div class="photo-modal-box">
-    <button type="button" class="backbtn on-dark photo-modal-close" id="photo-modal-close" aria-label="Volver" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;cursor:pointer"><svg width="19" height="19" viewBox="0 0 24 24" style="display:block;width:19px;height:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="backbtn on-dark photo-modal-close" id="photo-modal-close" aria-label="Cerrar foto"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <img id="photo-modal-img" src="" alt="Foto ampliada">
     <div class="photo-modal-nav"><button class="photo-modal-nav-btn" id="photo-prev">‹</button><span class="photo-modal-counter" id="photo-counter"></span><button class="photo-modal-nav-btn" id="photo-next">›</button></div>
   </div>
@@ -148,7 +184,8 @@
 <div class="toast" id="toast" hidden><span id="toast-msg"></span><button class="toast-act" id="toast-act" hidden></button></div>
 </div>
 
-<script src="js/app.js?v=82"></script>
+<script src="js/app.js?v=90"></script>
+<script src="backfix.js?v=1"></script>
 <script>
 (function(){
 var KEY='client_pwa_installed',$=function(i){return document.getElementById(i);};
