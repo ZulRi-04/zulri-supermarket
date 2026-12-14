@@ -1,4 +1,4 @@
-/* ZulRi Supermarket · estructura original · Claro: cielo + menta · Oscuro: aurora navy */
+/* ZulRi Supermarket · Claro: cielo + menta · Oscuro: aurora navy */
 :root{
   --sky:#7fc9ef;--sky-2:#a9dcf6;--sky-3:#d7eefb;--sky-deep:#2b9fd8;
   --mint:#8edcb4;--mint-2:#bcebd3;--mint-3:#e4f7ec;--mint-deep:#28b487;
@@ -147,7 +147,7 @@ html.dark .ambient .glow:nth-child(4){background:radial-gradient(circle,#ff2d92 
 .toggle input:checked + .toggle-slider{background:linear-gradient(90deg,var(--sky-deep),var(--mint-deep));box-shadow:0 0 14px rgba(40,180,135,.42)}
 .toggle input:checked + .toggle-slider::before{transform:translateX(17px)}
 
-/* botones originales */
+/* botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:980px;padding:10px 20px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;min-height:36px;transition:all .22s}
 .btn:active{transform:scale(.96)}
 .btn.oro{background:linear-gradient(96deg,var(--blue),var(--blue2) 60%,var(--teal));color:#fff;box-shadow:0 8px 22px rgba(10,132,255,.32)}
@@ -160,12 +160,14 @@ html.dark .ambient .glow:nth-child(4){background:radial-gradient(circle,#ff2d92 
 .btn[disabled]{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
 .icon-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--soft);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.75rem;transition:all .22s}
 .icon-btn:hover{color:var(--sky-deep);border-color:currentColor}
-.backbtn{width:34px;height:34px;min-width:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);color:var(--sky-deep);cursor:pointer;flex-shrink:0;padding:0;transition:all .22s}
-.backbtn:hover{border-color:currentColor;box-shadow:0 0 0 4px rgba(43,159,216,.13);transform:translateX(-2px)}
+
+/* flecha de atrás · blindada */
+.backbtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.42)!important;background:linear-gradient(140deg,#3aa0ff,#00c2b2)!important;color:#fff!important;box-shadow:0 6px 16px rgba(10,132,255,.38)!important;cursor:pointer;opacity:1!important;visibility:visible!important;overflow:visible!important;position:relative;z-index:6;transition:transform .2s,filter .2s,box-shadow .2s}
+.backbtn:hover{filter:brightness(1.08);transform:translateX(-2px);box-shadow:0 10px 22px rgba(10,132,255,.5)!important}
 .backbtn:active{transform:scale(.94)}
-.backbtn svg{width:16px;height:16px}
-.backbtn.on-dark{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(10px)}
-.backbtn.on-dark:hover{background:var(--blue);border-color:var(--blue)}
+.backbtn svg{display:block!important;width:19px!important;height:19px!important;min-width:19px;opacity:1!important;visibility:visible!important}
+.backbtn.on-dark{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.34)!important;color:#fff!important;backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.4)!important}
+.backbtn.on-dark:hover{background:linear-gradient(140deg,#3aa0ff,#00c2b2)!important;border-color:transparent!important}
 
 /* hero */
 .hero{padding:56px 0 44px;text-align:center}
@@ -221,8 +223,8 @@ html.dark .product-card:hover{border-color:rgba(41,151,255,.4);box-shadow:var(--
 @keyframes fade{from{opacity:0}}
 .drawer{position:fixed;inset:0;z-index:95;width:100%;background:var(--bg-soft);display:flex;flex-direction:column;animation:slide .35s cubic-bezier(.2,.8,.25,1)}
 @keyframes slide{from{transform:translateX(36px);opacity:0}}
-.drawer-head{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
-.drawer-head strong{font-size:.92rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-head{display:flex!important;align-items:center!important;gap:11px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface);overflow:visible!important;flex:0 0 auto}
+.drawer-head strong{font-size:.92rem;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drawer-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
 .drawer-foot{border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--surface)}
 .detail-carousel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-bottom:14px;border-radius:12px}
@@ -276,11 +278,11 @@ html.dark .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='h
 .done h3{color:var(--green);margin-bottom:10px}
 
 /* foto ampliada */
-.photo-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px}
+.photo-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px}
 .photo-modal-overlay{position:absolute;inset:0;background:rgba(6,14,24,.72);backdrop-filter:blur(8px)}
 .photo-modal-box{position:relative;max-width:92vw;width:100%;display:flex;flex-direction:column;align-items:center;animation:rise .3s}
-.photo-modal-box img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
-.photo-modal-close{position:absolute;top:-12px;left:-12px;z-index:12}
+.photo-modal-box img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.photo-modal-close{position:absolute;top:-14px;left:-14px;z-index:12}
 .photo-modal-nav{display:flex;align-items:center;gap:12px;margin-top:12px}
 .photo-modal-nav-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
 .photo-modal-nav-btn:hover{background:var(--blue);border-color:var(--blue)}
