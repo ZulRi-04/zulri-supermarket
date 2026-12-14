@@ -1,5 +1,12 @@
 [
   {
+    "id": 1797265860362,
+    "date": "14/12/2026, 12:31:00 p.m.",
+    "user": "prueba",
+    "action": "Dependiente creó: Esto mismo",
+    "details": "4 productos"
+  },
+  {
     "id": 1797265351105,
     "date": "14/12/2026, 12:22:31 p.m.",
     "user": "Administrador",
