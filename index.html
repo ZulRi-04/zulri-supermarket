@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#0071e3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZulRi">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
 <script>if(localStorage.getItem('zulri_dark_mode')==='true')document.documentElement.classList.add('dark');</script>
-<link rel="stylesheet" href="css/styles.css?v=40">
+<link rel="stylesheet" href="css/styles.css?v=41">
 </head>
 <body>
 <div class="ambient"><b></b><b></b><b></b><b></b></div><div class="grain"></div>
@@ -23,14 +24,21 @@
   <div class="pcard">
     <div class="logo-ring"><img src="logo.png" alt="ZulRi"></div>
     <h1 class="ptitle">ZulRi <em>Supermarket</em></h1>
-    <p class="psub">El catálogo funciona como aplicación instalada. Instálala para comprar.</p>
+    <p class="psub" id="install-sub">El catálogo funciona como aplicación instalada. Instálala para comprar.</p>
     <span class="chip" id="install-chip" data-s="wait"><i></i><span id="chip-text">Preparando instalación…</span></span>
+    <div class="warnbox" id="inapp-warn" hidden>⚠ Estás dentro de otra app. Abre este enlace en <b>Safari</b> o <b>Chrome</b> para poder instalar.</div>
     <button class="pbtn" id="install-btn" disabled>⏳ Preparando…</button>
+    <div class="iosg" id="ios-guide" hidden>
+      <div class="r"><span class="n">1</span><span class="t">Toca <b>Compartir</b> <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> en la barra de Safari.</span></div>
+      <div class="r"><span class="n">2</span><span class="t">Baja y elige <b>Añadir a pantalla de inicio</b> <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>.</span></div>
+      <div class="r"><span class="n">3</span><span class="t">Toca <b>Añadir</b>. Luego abre <b>ZulRi</b> desde tu pantalla de inicio.</span></div>
+    </div>
     <button class="linkish" id="install-help-btn">¿No aparece el botón? Instalar manualmente</button>
     <div class="disc" id="install-help"><div class="disc-in"><ol>
       <li>Abre el menú <b>⋮</b> de Chrome.</li><li>Toca <b>Instalar aplicación</b>.</li>
       <li>Confirma con <b>Instalar</b>.</li><li>Abre <b>ZulRi</b> desde tu pantalla de inicio.</li>
     </ol></div></div>
+    <button class="pbtn ghost" id="install-done-btn" style="margin-top:10px" hidden>Ya la instalé</button>
   </div>
 </div>
 
@@ -42,15 +50,15 @@
     <p class="psub" id="locked-sub">Listo. A partir de ahora todo se hace desde la aplicación, no desde el navegador.</p>
     <span class="lockbadge">🔒 Esta página queda bloqueada</span>
     <div class="steps">
-      <div class="step"><b>1</b><span>Sal de Chrome o minimiza el navegador.</span></div>
+      <div class="step"><b>1</b><span>Sal del navegador o minimízalo.</span></div>
       <div class="step"><b>2</b><span>Busca el ícono <strong>ZulRi</strong> en tu pantalla de inicio.</span></div>
       <div class="step"><b>3</b><span>Ábrelo y arma tu pedido por WhatsApp.</span></div>
     </div>
     <button class="pbtn ghost" id="locked-help-btn">No encuentro el ícono</button>
     <div class="disc" id="locked-help"><div class="disc-in"><ol>
-      <li>Desliza hacia arriba para abrir el <b>cajón de aplicaciones</b>.</li>
-      <li>Escribe <b>ZulRi</b> en el buscador de apps.</li>
-      <li>Si no aparece, mantén presionado el ícono y arrástralo al inicio.</li>
+      <li>Desliza hacia la izquierda hasta la <b>Biblioteca de apps</b> (iPhone) o abre el <b>cajón de apps</b> (Android).</li>
+      <li>Escribe <b>ZulRi</b> en el buscador.</li>
+      <li>Mantén presionado el ícono y arrástralo a tu pantalla de inicio.</li>
     </ol></div></div>
     <button class="linkish" id="locked-reset">¿Desinstalaste la app? Volver a instalar</button>
   </div>
@@ -106,12 +114,20 @@
 <footer class="pie"><div class="wrap pie-in"><span>ZulRi Supermarket · Guanajay, Artemisa</span></div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
+
 <aside class="drawer" id="detail" hidden>
-  <div class="drawer-head"><strong id="d-cat">Producto</strong><button class="close" data-close aria-label="Cerrar">✕</button></div>
+  <div class="drawer-head">
+    <button class="backbtn" data-close aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <strong id="d-cat">Producto</strong>
+  </div>
   <div class="drawer-body" id="d-body"></div>
 </aside>
+
 <aside class="drawer" id="cart" hidden>
-  <div class="drawer-head"><strong>🛒 Tu carrito</strong><button class="close" data-close aria-label="Cerrar">✕</button></div>
+  <div class="drawer-head">
+    <button class="backbtn" id="cart-back" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <strong id="cart-title">🛒 Tu carrito</strong>
+  </div>
   <div class="drawer-body" id="cart-body"></div>
   <div class="drawer-foot" id="cart-foot"></div>
 </aside>
@@ -119,7 +135,7 @@
 <div class="photo-modal" id="photo-modal" hidden>
   <div class="photo-modal-overlay" id="photo-modal-overlay"></div>
   <div class="photo-modal-box">
-    <button class="photo-modal-close" id="photo-modal-close">✕</button>
+    <button class="backbtn on-dark modal-back" id="photo-modal-close" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <img id="photo-modal-img" src="" alt="Foto ampliada">
     <div class="photo-modal-nav"><button class="photo-modal-nav-btn" id="photo-prev">‹</button><span class="photo-modal-counter" id="photo-counter"></span><button class="photo-modal-nav-btn" id="photo-next">›</button></div>
   </div>
@@ -128,11 +144,13 @@
 <div class="toast" id="toast" hidden><span id="toast-msg"></span><button class="toast-act" id="toast-act" hidden></button></div>
 </div>
 
-<script src="js/app.js?v=40"></script>
+<script src="js/app.js?v=41"></script>
 <script>
 (function(){
 const KEY='client_pwa_installed',$=id=>document.getElementById(id);
 const MODES=['(display-mode: standalone)','(display-mode: fullscreen)','(display-mode: minimal-ui)','(display-mode: window-controls-overlay)'];
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const INAPP=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|MicroMessenger/i.test(navigator.userAgent);
 function isApp(){return MODES.some(q=>matchMedia(q).matches)||navigator.standalone===true;}
 function hideAll(){['gate-install','gate-locked','app'].forEach(i=>$(i).hidden=true);}
 async function detect(){if(localStorage.getItem(KEY)==='1')return true;
@@ -141,22 +159,34 @@ function locked(cel){hideAll();$('gate-locked').hidden=false;document.body.class
   $('locked-title').innerHTML=cel?'Aplicación <em>instalada</em>':'Ya está <em>instalada</em>';
   $('locked-sub').textContent=cel?'Listo. A partir de ahora todo se hace desde la aplicación, no desde el navegador.':'Esta aplicación ya vive en tu teléfono. El navegador no puede usarla.';}
 async function route(){
-  if(isApp()){document.body.classList.remove('lock');hideAll();$('app').hidden=false;if(window.zulriStart)window.zulriStart();return;}
-  if(await detect())locked(false);else{hideAll();$('gate-install').hidden=false;document.body.classList.remove('lock');}
+  if(isApp()){localStorage.setItem(KEY,'1');document.body.classList.remove('lock');hideAll();$('app').hidden=false;if(window.zulriStart)window.zulriStart();return;}
+  if(await detect())locked(false);else{hideAll();$('gate-install').hidden=false;document.body.classList.remove('lock');iosMode();}
 }
 function chip(s,t){$('install-chip').dataset.s=s;$('chip-text').textContent=t;}
+function iosMode(){
+  if(INAPP){$('inapp-warn').hidden=false;}
+  if(IOS){
+    $('install-sub').textContent='En iPhone se instala desde Safari con el botón Compartir.';
+    chip('ready','Instalación desde Safari');
+    $('install-btn').disabled=false;$('install-btn').textContent='📲 Ver pasos para instalar';
+    $('install-help-btn').hidden=true;$('install-done-btn').hidden=false;
+  }
+}
 let deferred=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(IOS)return;
+  $('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');});
 $('install-btn').addEventListener('click',async()=>{
+  if(IOS){$('ios-guide').hidden=!$('ios-guide').hidden;return;}
   if(!deferred){$('install-help').classList.add('open');return;}
   $('install-btn').disabled=true;$('install-btn').textContent='⏳ Instalando…';chip('wait','Instalando…');
   try{deferred.prompt();const r=await deferred.userChoice;if(r.outcome!=='accepted'){$('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');}}catch(e){$('install-btn').disabled=false;chip('ready','Listo para instalar');}
   deferred=null;});
 addEventListener('appinstalled',()=>{localStorage.setItem(KEY,'1');chip('done','Instalada');locked(true);});
+$('install-done-btn').addEventListener('click',()=>{localStorage.setItem(KEY,'1');locked(true);});
 $('install-help-btn').addEventListener('click',()=>$('install-help').classList.toggle('open'));
 $('locked-help-btn').addEventListener('click',()=>$('locked-help').classList.toggle('open'));
-$('locked-reset').addEventListener('click',async()=>{localStorage.removeItem(KEY);$('gate-locked').hidden=true;$('gate-install').hidden=false;document.body.classList.remove('lock');if(await detect())locked(false);});
-setTimeout(()=>{if(!deferred&&!$('gate-install').hidden){chip('wait','Usa el menú de Chrome');$('install-help').classList.add('open');}},5000);
+$('locked-reset').addEventListener('click',async()=>{localStorage.removeItem(KEY);$('gate-locked').hidden=true;$('gate-install').hidden=false;document.body.classList.remove('lock');if(await detect())locked(false);else iosMode();});
+setTimeout(()=>{if(!IOS&&!deferred&&!$('gate-install').hidden){chip('wait','Usa el menú del navegador');$('install-help').classList.add('open');}},5000);
 MODES.forEach(q=>{const m=matchMedia(q);if(m.addEventListener)m.addEventListener('change',()=>{if(m.matches)route();});});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&!isApp()&&!$('gate-install').hidden&&await detect())locked(false);});
 route();

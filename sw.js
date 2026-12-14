@@ -1,5 +1,5 @@
-const CACHE_NAME = 'zulri-v40';
-const urlsToCache = ['/zulri-supermarket/','/zulri-supermarket/index.html','/zulri-supermarket/manifest.json','/zulri-supermarket/css/styles.css?v=40','/zulri-supermarket/js/app.js?v=40','/zulri-supermarket/logo.png'];
+const CACHE_NAME = 'zulri-v41';
+const urlsToCache = ['/zulri-supermarket/','/zulri-supermarket/index.html','/zulri-supermarket/manifest.json','/zulri-supermarket/css/styles.css?v=41','/zulri-supermarket/js/app.js?v=40','/zulri-supermarket/logo.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(urlsToCache)).catch(() => {})); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE_NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
