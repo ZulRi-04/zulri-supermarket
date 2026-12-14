@@ -1,21 +1,54 @@
-/* ZulRi Supermarket · catálogo, carrito, pedido y navegación atrás */
+/* ZulRi Supermarket · catálogo, carrito, pedido, navegación y envío por WhatsApp */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i);};
+var UA=navigator.userAgent||'';
+var IS_IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var IS_ANDROID=/Android/i.test(UA);
+var USE_INTENT=IS_ANDROID&&!IS_IOS&&/Chrome\/\d/.test(UA);
 var MUNICIPIOS=['Artemisa','Alquízar','Bauta','Caimito','Candelaria','Guanajay','Güira de Melena','Mariel','San Antonio de los Baños','San Cristóbal','Bahía Honda'];
 var DATA=null,cart={},started=false;
 try{cart=JSON.parse(localStorage.getItem('zulri_cart')||'{}');}catch(e){cart={};}
 var dQty=1,dId=null,lastFocus=null,undoCart=null,curPhotos=[],curIdx=0;
 var cartView='list',drawerOpen=false,popGuard=0;
+var WA_NUM='',WA_HELLO='';
 
 var FLOAT_STYLE='position:absolute;top:10px;left:10px;z-index:30;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 8px 20px rgba(10,132,255,.45);cursor:pointer;opacity:1;visibility:visible;overflow:visible';
 var PHOTO_STYLE='position:absolute;top:-14px;left:-14px;z-index:14;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;opacity:1;visibility:visible;overflow:visible';
 var BACK_SVG='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="display:block;width:19px;height:19px;min-width:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var PH_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 26h36" stroke="currentColor" stroke-width="2"/></svg>';
 
+/* ---------- envío por WhatsApp ---------- */
+function waLink(num,text){return 'https://wa.me/'+num+'?text='+encodeURIComponent(text||'');}
+function waIntent(num,text){
+  var fallback=encodeURIComponent(waLink(num,text));
+  return 'intent://send?phone='+encodeURIComponent(num)+'&text='+encodeURIComponent(text||'')+
+    '#Intent;scheme=whatsapp;action=android.intent.action.VIEW;S.browser_fallback_url='+fallback+';end';
+}
+function openWhatsApp(num,text){
+  if(!num){toast('La tienda no tiene WhatsApp configurado');return;}
+  if(USE_INTENT){
+    toast('Elige con cuál WhatsApp enviar');
+    try{location.href=waIntent(num,text);}
+    catch(e){window.open(waLink(num,text),'_blank','noopener');}
+    return;
+  }
+  window.open(waLink(num,text),'_blank','noopener');
+}
+function bindWa(el,num,text){
+  if(!el)return;
+  el.href=waLink(num,text);
+  el.hidden=false;
+  el.onclick=function(ev){
+    if(!USE_INTENT)return;
+    if(ev){ev.preventDefault();ev.stopPropagation();}
+    openWhatsApp(num,text);
+  };
+}
+
+/* ---------- botones de atrás ---------- */
 function goBack(){popGuard++;try{history.back();}catch(e){popGuard--;}}
 function pushView(v){try{history.pushState({drawer:true,view:v},'');}catch(e){}}
-
 function mountFloat(drawerId,btnId,handler){
   var d=$(drawerId);if(!d)return;
   var b=$(btnId);
@@ -74,11 +107,10 @@ async function loadCatalog(){
   }catch(e){console.error(e);toast('No se pudo cargar el catálogo');}
 }
 function renderStore(){
-  var t=DATA.tienda||{},wa=t.whatsapp||'';
-  if(wa){
-    var link='https://wa.me/'+wa+'?text='+encodeURIComponent('Hola '+(t.nombre||'ZulRi')+' 👋 Vengo de su catálogo web y quiero hacer un pedido.');
-    ['h-wa','f-wa'].forEach(function(i){var e=$(i);if(e){e.href=link;e.hidden=false;}});
-  }
+  var t=DATA.tienda||{};
+  WA_NUM=String(t.whatsapp||'').replace(/[^\d]/g,'');
+  WA_HELLO='Hola '+(t.nombre||'ZulRi')+' 👋 Vengo de su catálogo web y quiero hacer un pedido.';
+  if(WA_NUM){bindWa($('h-wa'),WA_NUM,WA_HELLO);bindWa($('f-wa'),WA_NUM,WA_HELLO);}
   var u=$('f-ubic');if(u)u.textContent=t.ubicacion||'';
   var h=$('f-horario');if(h)h.textContent=t.horario||'';
 }
@@ -126,7 +158,6 @@ function fly(src){
   d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.4)',opacity:.6}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=function(){d.remove();};
 }
 
-/* foto ampliada · cerrar solo la foto */
 function openPhotoModal(ph,i){curPhotos=ph;curIdx=i;paintPhoto();$('photo-modal').hidden=false;document.body.classList.add('lock');try{history.pushState({photo:true},'');}catch(e){}fixBack();}
 function closePhotoModal(){
   $('photo-modal').hidden=true;
@@ -146,7 +177,6 @@ $('photo-modal-overlay').addEventListener('click',closePhotoByButton);
 $('photo-prev').addEventListener('click',function(){if(curIdx>0){curIdx--;paintPhoto();}});
 $('photo-next').addEventListener('click',function(){if(curIdx<curPhotos.length-1){curIdx++;paintPhoto();}});
 
-/* drawers */
 function openDrawer(el){
   lastFocus=document.activeElement;
   $('detail').hidden=true;$('cart').hidden=true;$('scrim').hidden=false;el.hidden=false;
@@ -262,8 +292,7 @@ function validCk(d){
 function sendOrder(){
   var d=buildMsg();if(!validCk(d))return;
   try{localStorage.setItem('zulri_checkout',JSON.stringify({nombre:d.nombre,carnet:d.carnet,muni:d.muni,dir:d.dir}));}catch(e){}
-  var wa=DATA.tienda.whatsapp||'';
-  if(wa)window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(d.msg),'_blank','noopener');
+  openWhatsApp(WA_NUM||String((DATA.tienda||{}).whatsapp||'').replace(/[^\d]/g,''),d.msg);
   renderDone();
 }
 function renderDone(){
