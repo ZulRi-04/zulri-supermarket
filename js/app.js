@@ -11,6 +11,7 @@ var cartView='list',drawerOpen=false;
 var BACK_STYLE='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.38);cursor:pointer;opacity:1;visibility:visible;overflow:visible;position:relative;z-index:6';
 var BACK_STYLE_DARK='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;opacity:1;visibility:visible;overflow:visible;position:absolute;top:-14px;left:-14px;z-index:14';
 var BACK_SVG='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="display:block;width:19px;height:19px;min-width:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var PH_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 26h36" stroke="currentColor" stroke-width="2"/></svg>';
 
 function ensureBack(headId,btnId,handler,dark){
   var head=$(headId);if(!head)return null;
@@ -78,7 +79,7 @@ function renderCategorias(){
     return '<section class="categoria-section"><div class="categoria-header"><h2 class="categoria-titulo">'+cat+'</h2><p class="categoria-subtitulo">'+ps.length+' producto'+(ps.length!==1?'s':'')+'</p></div><div class="categoria-scroll">'+ps.map(function(p){
       var ph=photosOf(p)[0]||'',a=offOf(p);
       var badge=!p.disponible?'<span class="product-badge agotado">AGOTADO</span>':a>0?'<span class="product-badge offer">−'+a+'%</span>':'';
-      return '<article class="product-card '+(p.disponible?'':'agotada')+'" data-id="'+p.id+'"><div class="product-image">'+(ph?'<img src="'+ph+'" alt="'+p.nombre+'" loading="lazy">':'<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 26h36" stroke="currentColor" stroke-width="2"/></svg>')+badge+'</div><div class="product-info"><div class="product-cat">'+p.categoria+'</div><h3 class="product-name">'+p.nombre+'</h3><p class="product-desc">'+(p.descripcion||'')+'</p><div class="product-price">'+p.precio+' USD'+(a>0?'<span class="antes">'+p.precio_anterior+'</span>':'')+'</div><div class="product-actions"><button class="btn oro" data-add="'+p.id+'" '+(p.disponible?'':'disabled')+'>'+(p.disponible?'Añadir 🛒':'Agotado')+'</button><button class="icon-btn" data-info="'+p.id+'" aria-label="Ver detalle">👁</button></div></div></article>';
+      return '<article class="product-card '+(p.disponible?'':'agotada')+'" data-id="'+p.id+'"><div class="product-image">'+(ph?'<img src="'+ph+'" alt="'+p.nombre+'" loading="lazy">':PH_SVG)+badge+'</div><div class="product-info"><div class="product-cat">'+p.categoria+'</div><h3 class="product-name">'+p.nombre+'</h3><p class="product-desc">'+(p.descripcion||'')+'</p><div class="product-price">'+p.precio+' USD'+(a>0?'<span class="antes">'+p.precio_anterior+'</span>':'')+'</div><div class="product-actions"><button class="btn oro" data-add="'+p.id+'" '+(p.disponible?'':'disabled')+'>'+(p.disponible?'Añadir 🛒':'Agotado')+'</button><button class="icon-btn" data-info="'+p.id+'" aria-label="Ver detalle">👁</button></div></div></article>';
     }).join('')+'</div></section>';
   }).join('');
   c.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();addToCart(b.dataset.add,1,b);});});
@@ -160,7 +161,7 @@ function openDetail(id){
     h+='<div class="detail-carousel" id="detail-carousel">'+ph.map(function(u,i){return '<img src="'+u+'" alt="'+p.nombre+'" data-pi="'+i+'">';}).join('')+'</div>';
     if(ph.length>1)h+='<div class="detail-dots" id="detail-dots">'+ph.map(function(_,i){return '<span class="'+(i===0?'active':'')+'"></span>';}).join('')+'</div>';
   }else{
-    h+='<div style="aspect-ratio:16/10;background:var(--inset);border-radius:12px;display:grid;place-items:center;margin-bottom:14px"><svg viewBox="0 0 64 64" style="width:46%;height:46%;opacity:.28"><rect x="8" y="14" width="48" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 26h36" stroke="currentColor" stroke-width="2"/></svg></div>';
+    h+='<div class="detail-ph">'+PH_SVG+'</div>';
   }
   h+='<span class="d-cat">'+(p.categoria||'')+'</span><h3 class="d-name">'+p.nombre+'</h3><p class="d-desc">'+(p.descripcion||'')+'</p><div class="d-price">'+p.precio+' USD'+(a>0?'<span class="antes">'+p.precio_anterior+'</span>':'')+'</div><div><span class="pill '+(p.disponible?'ok':'off')+'"><i></i>'+(p.disponible?'Disponible':'Agotado')+'</span></div><div class="d-acts"><div class="qty"><button class="qty-btn" data-dq="-1">−</button><span class="qty-val" id="d-qty">1</span><button class="qty-btn" data-dq="1">+</button></div><button class="btn oro" id="d-add" '+(p.disponible?'':'disabled')+'>'+(p.disponible?'Añadir al carrito 🛒':'No disponible')+'</button></div>';
   b.innerHTML=h;
@@ -169,9 +170,10 @@ function openDetail(id){
   var ab=$('d-add');if(ab)ab.addEventListener('click',function(){addToCart(dId,dQty,ab);detailBack();});
   var car=$('detail-carousel'),dots=$('detail-dots');
   if(car&&dots&&ph.length>1)car.addEventListener('scroll',function(){
-    var i=Math.round(car.scrollLeft/car.offsetWidth);
+    var i=Math.round(car.scrollLeft/car.clientWidth);
     dots.querySelectorAll('span').forEach(function(d,j){d.classList.toggle('active',j===i);});
   });
+  b.scrollTop=0;
   openDrawer($('detail'));
 }
 function renderCart(){

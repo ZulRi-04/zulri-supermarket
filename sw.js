@@ -1,8 +1,9 @@
-const CACHE = 'zulri-client-82';
+const CACHE = 'zulri-client-84';
 const CORE = [
   '/zulri-supermarket/',
   '/zulri-supermarket/index.html',
   '/zulri-supermarket/manifest.json',
+  '/zulri-supermarket/backfix.js?v=1',
   '/zulri-supermarket/logo.png',
   '/zulri-supermarket/icon-180.png',
   '/zulri-supermarket/icon-192.png',
@@ -25,6 +26,7 @@ self.addEventListener('fetch', e => {
     || u.pathname.endsWith('manifest.json')
     || u.pathname.endsWith('app.js')
     || u.pathname.endsWith('styles.css')
+    || u.pathname.endsWith('backfix.js')
     || u.pathname.endsWith('products.json');
   if (fresh) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }).then(r => {
