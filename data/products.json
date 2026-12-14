@@ -18,6 +18,21 @@
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797201601967.jpg",
       "disponible": true,
       "destacado": false
+    },
+    {
+      "id": "prod-1797206936663",
+      "nombre": "Freidora de aire Estelectric",
+      "precio": 50,
+      "precio_anterior": null,
+      "categoria": "Cocina",
+      "descripcion": "Freidora de Aire Estelectric de 5l en negra... ideal para comer bueno y sano",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797206936663-1797206936664-0.jpg",
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797206936663-1797206938859-1.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797206936663-1797206936664-0.jpg",
+      "disponible": true,
+      "destacado": false
     }
   ]
 }
