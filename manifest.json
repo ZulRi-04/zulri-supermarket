@@ -11,10 +11,13 @@
   "theme_color": "#0071e3",
   "orientation": "portrait",
   "lang": "es",
+  "dir": "ltr",
+  "categories": ["shopping", "business"],
+  "prefer_related_applications": false,
   "icons": [
-    { "src": "/zulri-supermarket/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/zulri-supermarket/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/zulri-supermarket/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/zulri-supermarket/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-supermarket/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-supermarket/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "related_applications": [
     { "platform": "webapp", "url": "https://zulri-04.github.io/zulri-supermarket/manifest.json" }
