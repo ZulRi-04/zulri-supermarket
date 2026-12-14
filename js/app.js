@@ -1,4 +1,4 @@
-/* ZulRi Supermarket · catálogo, carrito, pedido y navegación atrás blindada */
+/* ZulRi Supermarket · catálogo, carrito, pedido y navegación */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i);};
@@ -8,15 +8,15 @@ try{cart=JSON.parse(localStorage.getItem('zulri_cart')||'{}');}catch(e){cart={};
 var dQty=1,dId=null,lastFocus=null,undoCart=null,curPhotos=[],curIdx=0;
 var cartView='list',drawerOpen=false;
 
-var BACK_STYLE='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.38);cursor:pointer;opacity:1;visibility:visible;position:relative;z-index:6;overflow:visible';
-var BACK_STYLE_DARK='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;opacity:1;visibility:visible;position:absolute;top:-14px;left:-14px;z-index:12;overflow:visible';
+var BACK_STYLE='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.38);cursor:pointer;opacity:1;visibility:visible;overflow:visible;position:relative;z-index:6';
+var BACK_STYLE_DARK='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;opacity:1;visibility:visible;overflow:visible;position:absolute;top:-14px;left:-14px;z-index:14';
 var BACK_SVG='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="display:block;width:19px;height:19px;min-width:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function ensureBack(headId,btnId,handler,dark){
   var head=$(headId);if(!head)return null;
-  if(!dark)head.setAttribute('style','display:flex;align-items:center;gap:11px;overflow:visible');
+  if(!dark){head.style.display='flex';head.style.alignItems='center';head.style.gap='11px';head.style.overflow='visible';head.style.flex='0 0 auto';}
   var b=$(btnId);
-  if(!b){b=document.createElement('button');b.id=btnId;b.type='button';head.insertBefore(b,head.firstChild);}
+  if(!b){b=document.createElement('button');b.id=btnId;head.insertBefore(b,head.firstChild);}
   b.type='button';
   b.className='backbtn'+(dark?' on-dark':'');
   b.setAttribute('aria-label','Volver');
@@ -35,6 +35,7 @@ function fixBack(){
     pm.innerHTML=BACK_SVG;
     pm.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}closePhotoModal();if(history.state&&history.state.photo)history.back();};
   }
+  if(window.zulriBackFix)window.zulriBackFix();
 }
 window.zulriFixBack=fixBack;
 
@@ -108,7 +109,7 @@ function fly(src){
   if(!src||!src.animate)return;
   var a=src.getBoundingClientRect(),b=$('cart-btn').getBoundingClientRect();
   var d=document.createElement('i');
-  d.style.cssText='position:fixed;z-index:450;width:11px;height:11px;border-radius:50%;background:linear-gradient(140deg,#3aa0ff,#00c2b2);box-shadow:0 0 16px rgba(10,132,255,.9);pointer-events:none;left:'+(a.left+a.width/2)+'px;top:'+(a.top+a.height/2)+'px';
+  d.style.cssText='position:fixed;z-index:1200;width:11px;height:11px;border-radius:50%;background:linear-gradient(140deg,#3aa0ff,#00c2b2);box-shadow:0 0 16px rgba(10,132,255,.9);pointer-events:none;left:'+(a.left+a.width/2)+'px;top:'+(a.top+a.height/2)+'px';
   document.body.appendChild(d);
   d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.4)',opacity:.6}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=function(){d.remove();};
 }
@@ -137,8 +138,16 @@ function closeDrawers(){
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 function detailBack(){closeDrawers();if(history.state&&history.state.drawer)history.back();}
+function finishOrder(fromPop){
+  cart={};undoCart=null;saveCart();renderBadge();
+  closeDrawers();
+  if(!fromPop&&history.state&&history.state.drawer)history.back();
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}
+  toast('Pedido enviado · carrito vaciado');
+}
 function cartBack(){
-  if(cartView!=='list'){cartView='list';renderCart();return;}
+  if(cartView==='done'){finishOrder(false);return;}
+  if(cartView==='checkout'){cartView='list';renderCart();return;}
   closeDrawers();if(history.state&&history.state.drawer)history.back();
 }
 function openCart(){cartView='list';renderCart();openDrawer($('cart'));}
@@ -196,9 +205,8 @@ function renderCheckout(b,f){
     '<label class="field">Nota (opcional)<textarea id="ck-nota" rows="2" placeholder="Horario preferido, dudas…"></textarea></label>'+
     '<p class="muted" style="font-size:.78rem">El pago se coordina contigo por WhatsApp.</p>';
   var t=Number(DATA.tienda.tasa_cup)||0;
-  f.innerHTML='<div class="tot-row"><span class="muted">Total</span><span class="tot">'+total()+' USD</span></div>'+(t>0?'<div class="tot-row"><span class="muted">Aprox. en CUP</span><span class="muted">≈ '+Math.round(total()*t)+' CUP</span></div>':'')+'<button class="btn oro grande" id="ck-send">💬 Enviar pedido por WhatsApp</button><div class="foot-links"><button class="btn ghost" id="ck-copy">Copiar mensaje</button></div>';
+  f.innerHTML='<div class="tot-row"><span class="muted">Total</span><span class="tot">'+total()+' USD</span></div>'+(t>0?'<div class="tot-row"><span class="muted">Aprox. en CUP</span><span class="muted">≈ '+Math.round(total()*t)+' CUP</span></div>':'')+'<button class="btn oro grande" id="ck-send">💬 Enviar pedido por WhatsApp</button>';
   $('ck-send').addEventListener('click',sendOrder);
-  $('ck-copy').addEventListener('click',copyMsg);
   document.querySelectorAll('input[name="ck-entrega"]').forEach(function(r){r.addEventListener('change',function(e){var a=$('ck-addr');if(a)a.style.display=e.target.value==='domicilio'?'':'none';});});
   b.scrollTop=0;fixBack();
 }
@@ -229,23 +237,13 @@ function sendOrder(){
   if(wa)window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(d.msg),'_blank','noopener');
   renderDone();
 }
-async function copyMsg(){
-  var d=buildMsg();if(!validCk(d))return;
-  try{await navigator.clipboard.writeText(d.msg);toast('Mensaje copiado ✓');}
-  catch(e){
-    var ta=document.createElement('textarea');ta.value=d.msg;document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');toast('Mensaje copiado ✓');}catch(x){toast('No se pudo copiar');}
-    ta.remove();
-  }
-}
 function renderDone(){
   cartView='done';$('cart-title').textContent='Pedido enviado';
   var b=$('cart-body'),f=$('cart-foot');
-  b.innerHTML='<div class="done"><div class="done-ico">✓</div><h3>¡Pedido abierto en WhatsApp!</h3><p class="muted">Envía el mensaje y coordinamos contigo el pago y la entrega.</p></div>';
-  f.innerHTML='<button class="btn oro grande" id="ck-copy2">Copiar mensaje del pedido</button><div class="foot-links"><button class="btn ghost" id="done-clear">Vaciar carrito</button><button class="btn ghost" data-close>Seguir comprando</button></div>';
-  $('ck-copy2').addEventListener('click',copyMsg);
-  $('done-clear').addEventListener('click',function(){clearCart();renderCart();});
-  bindClose();fixBack();
+  b.innerHTML='<div class="done"><div class="done-ico">✓</div><h3>¡Pedido abierto en WhatsApp!</h3><p class="muted">Envía el mensaje en WhatsApp y coordinamos contigo el pago y la entrega.<br><br>Al volver a la tienda tu carrito se vacía solo.</p></div>';
+  f.innerHTML='<button class="btn oro grande" id="done-continue">Seguir comprando</button>';
+  $('done-continue').addEventListener('click',function(){finishOrder(false);});
+  fixBack();
 }
 var tt=null;
 function toast(msg,action){
@@ -269,12 +267,10 @@ $('hard-refresh').addEventListener('click',async function(){
   var u=new URL(location.href);u.searchParams.set('_r',Date.now());location.replace(u.href);
 });
 function bindClose(){
-  document.querySelectorAll('[data-close]').forEach(function(b){
-    b.onclick=function(){detailBack();};
-  });
+  document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){detailBack();};});
 }
 $('cart-btn').addEventListener('click',openCart);
-$('scrim').addEventListener('click',detailBack);
+$('scrim').addEventListener('click',function(){if(cartView==='done')finishOrder(false);else detailBack();});
 bindClose();fixBack();
 setTimeout(fixBack,300);setTimeout(fixBack,1200);
 document.addEventListener('keydown',function(e){
@@ -284,6 +280,10 @@ document.addEventListener('keydown',function(e){
 });
 addEventListener('popstate',function(){
   if(!$('photo-modal').hidden){closePhotoModal();return;}
-  if(drawerOpen){if(cartView!=='list'){cartView='list';renderCart();return;}closeDrawers();}
+  if(drawerOpen){
+    if(cartView==='done'){finishOrder(true);return;}
+    if(cartView==='checkout'){cartView='list';renderCart();return;}
+    closeDrawers();
+  }
 });
 })();
