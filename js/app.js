@@ -8,6 +8,12 @@
   let currentPhotos = [];
   let currentPhotoIndex = 0;
 
+  const MUNICIPIOS = [
+    'Artemisa', 'Alquízar', 'Bauta', 'Caimito', 'Candelaria',
+    'Guanajay', 'Güira de Melena', 'Mariel', 'San Antonio de los Baños',
+    'San Cristóbal', 'Bahía Honda'
+  ];
+
   const savedDark = localStorage.getItem('zulri_dark_mode') === 'true';
   if (savedDark) applyDark(true);
   const darkToggle = $('dark-toggle');
@@ -156,7 +162,6 @@
     d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.4)',opacity:.6}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => d.remove();
   }
 
-  // Modal de foto
   function openPhotoModal(photos, index) {
     currentPhotos = photos;
     currentPhotoIndex = index;
@@ -180,13 +185,8 @@
     $('photo-next').style.display = currentPhotoIndex < currentPhotos.length - 1 ? '' : 'none';
   }
 
-  function photoPrev() {
-    if (currentPhotoIndex > 0) { currentPhotoIndex--; updatePhotoModal(); }
-  }
-
-  function photoNext() {
-    if (currentPhotoIndex < currentPhotos.length - 1) { currentPhotoIndex++; updatePhotoModal(); }
-  }
+  function photoPrev() { if (currentPhotoIndex > 0) { currentPhotoIndex--; updatePhotoModal(); } }
+  function photoNext() { if (currentPhotoIndex < currentPhotos.length - 1) { currentPhotoIndex++; updatePhotoModal(); } }
 
   $('photo-modal-close').addEventListener('click', closePhotoModal);
   $('photo-modal-overlay').addEventListener('click', closePhotoModal);
@@ -236,12 +236,8 @@
     html += '<span class="d-cat">' + (p.categoria || '') + '</span><h3 class="d-name">' + p.nombre + '</h3><p class="d-desc">' + (p.descripcion || '') + '</p><div class="d-price">' + p.precio + ' USD' + (a > 0 ? '<span class="antes">' + p.precio_anterior + ' USD</span>' : '') + '</div><div><span class="pill ' + (p.disponible ? 'ok' : 'off') + '"><i></i>' + (p.disponible ? 'Disponible' : 'Agotado') + '</span></div><div class="d-acts"><div class="qty"><button class="qty-btn" data-dq="-1">−</button><span class="qty-val" id="d-qty">1</span><button class="qty-btn" data-dq="1">+</button></div><button class="btn oro" id="d-add" ' + (p.disponible ? '' : 'disabled') + '>' + (p.disponible ? 'Añadir al carrito 🛒' : 'No disponible') + '</button></div>';
     body.innerHTML = html;
 
-    // Click en fotos para abrir modal
     body.querySelectorAll('.detail-carousel img').forEach(img => {
-      img.addEventListener('click', () => {
-        const idx = parseInt(img.dataset.photoIdx);
-        openPhotoModal(photos, idx);
-      });
+      img.addEventListener('click', () => { openPhotoModal(photos, parseInt(img.dataset.photoIdx)); });
     });
 
     const qtyBtns = body.querySelectorAll('[data-dq]');
@@ -290,19 +286,36 @@
 
   function renderCheckout(body, foot) {
     const c = JSON.parse(localStorage.getItem('zulri_checkout') || '{}');
-    body.innerHTML = '<h3 style="color:var(--accent);margin-bottom:20px">Datos del pedido</h3><label class="field">Tu nombre *<input id="ck-nombre" value="' + (c.nombre || '') + '" autocomplete="name"></label><label class="field">Teléfono (opcional)<input id="ck-tel" value="' + (c.tel || '') + '" inputmode="tel" autocomplete="tel"></label><div class="radios"><label class="radio"><input type="radio" name="ck-entrega" value="domicilio" checked> 🚚 Domicilio</label><label class="radio"><input type="radio" name="ck-entrega" value="recogida"> 🏬 Recogida</label></div><div id="ck-addr"><label class="field">Municipio *<input id="ck-muni" value="' + (c.muni || '') + '" placeholder="Guanajay, Artemisa…"></label><label class="field">Dirección / referencia *<input id="ck-dir" value="' + (c.dir || '') + '" placeholder="Calle, número, reparto…"></label></div><label class="field">Nota (opcional)<textarea id="ck-nota" rows="2" placeholder="Horario preferido, dudas…"></textarea></label><p class="muted" style="font-size:.85rem">El pago se coordina contigo por WhatsApp.</p>';
+    const muniOptions = '<option value="">Selecciona un municipio...</option>' + MUNICIPIOS.map(m => '<option value="' + m + '"' + (c.muni === m ? ' selected' : '') + '>' + m + '</option>').join('');
+
+    body.innerHTML = '<h3 style="color:var(--accent);margin-bottom:20px">Datos del pedido</h3>' +
+      '<label class="field">Nombre y apellidos *<input id="ck-nombre" value="' + (c.nombre || '') + '" autocomplete="name" placeholder="Tu nombre completo"></label>' +
+      '<label class="field">Número de carnet de identidad *<input id="ck-carnet" value="' + (c.carnet || '') + '" inputmode="numeric" placeholder="11 dígitos" maxlength="11"></label>' +
+      '<div class="radios"><label class="radio"><input type="radio" name="ck-entrega" value="domicilio" checked> 🚚 Domicilio</label><label class="radio"><input type="radio" name="ck-entrega" value="recogida"> 🏬 Recogida</label></div>' +
+      '<div id="ck-addr">' +
+        '<label class="field">Municipio *<select id="ck-muni">' + muniOptions + '</select></label>' +
+        '<label class="field">Dirección / referencia *<input id="ck-dir" value="' + (c.dir || '') + '" placeholder="Calle, número, entre calles, reparto…"></label>' +
+      '</div>' +
+      '<label class="field">Nota (opcional)<textarea id="ck-nota" rows="2" placeholder="Horario preferido, dudas…"></textarea></label>' +
+      '<p class="muted" style="font-size:.85rem">El pago se coordina contigo por WhatsApp.</p>';
+
     const t = Number(DATA.tienda.tasa_cup) || 0;
     foot.innerHTML = '<div class="tot-row"><span class="muted">Total</span><span class="tot">' + total() + ' USD</span></div>' + (t > 0 ? '<div class="tot-row"><span class="muted">Aprox. en CUP</span><span class="muted">≈ ' + Math.round(total() * t) + ' CUP</span></div>' : '') + '<button class="btn oro grande" id="ck-send">💬 Enviar pedido por WhatsApp</button><div class="foot-links"><button class="btn ghost" id="ck-back">← Volver</button><button class="btn ghost" id="ck-copy">Copiar mensaje</button></div>';
+
     $('ck-send')?.addEventListener('click', sendOrder);
     $('ck-back')?.addEventListener('click', () => renderCart());
     $('ck-copy')?.addEventListener('click', copyMsg);
-    document.querySelectorAll('input[name="ck-entrega"]').forEach(r => r.addEventListener('change', e => { const addr = $('ck-addr'); if (addr) addr.style.display = e.target.value === 'domicilio' ? '' : 'none'; }));
+
+    document.querySelectorAll('input[name="ck-entrega"]').forEach(r => r.addEventListener('change', e => {
+      const addr = $('ck-addr');
+      if (addr) addr.style.display = e.target.value === 'domicilio' ? '' : 'none';
+    }));
   }
 
   function buildMsg() {
     const t = DATA.tienda || {};
     const nombre = ($('ck-nombre')?.value || '').trim();
-    const tel = ($('ck-tel')?.value || '').trim();
+    const carnet = ($('ck-carnet')?.value || '').trim();
     const entrega = document.querySelector('input[name="ck-entrega"]:checked')?.value || 'domicilio';
     const muni = ($('ck-muni')?.value || '').trim();
     const dir = ($('ck-dir')?.value || '').trim();
@@ -312,23 +325,24 @@
     let msg = '🛒 *PEDIDO — ' + t.nombre + '*\n━━━━━━━━━━━━\n' + lines.join('\n') + '\n━━━━━━━━━━━━\n*Total: ' + total() + ' USD*';
     if (tasa > 0) msg += ' (≈ ' + Math.round(total() * tasa) + ' CUP)';
     msg += '\n\n👤 ' + nombre;
-    if (tel) msg += '\n📞 ' + tel;
+    if (carnet) msg += '\n🆔 Carnet: ' + carnet;
     msg += entrega === 'domicilio' ? '\n🚚 Entrega a domicilio: ' + muni + ', ' + dir : '\n🏬 Recogida en tienda';
     if (nota) msg += '\n📝 ' + nota;
     msg += '\n\nEnviado desde ' + location.origin + location.pathname;
-    return {msg, nombre, entrega, muni, dir, tel};
+    return {msg, nombre, carnet, entrega, muni, dir};
   }
 
   function validCk(d) {
-    if (!d.nombre) { toast('Escribe tu nombre'); $('ck-nombre')?.focus(); return false; }
-    if (d.entrega === 'domicilio' && (!d.muni || !d.dir)) { toast('Completa municipio y dirección'); return false; }
+    if (!d.nombre) { toast('Escribe tu nombre y apellidos'); $('ck-nombre')?.focus(); return false; }
+    if (!d.carnet || d.carnet.length < 5) { toast('Escribe tu número de carnet'); $('ck-carnet')?.focus(); return false; }
+    if (d.entrega === 'domicilio' && (!d.muni || !d.dir)) { toast('Selecciona municipio y escribe la dirección'); return false; }
     return true;
   }
 
   function sendOrder() {
     const d = buildMsg();
     if (!validCk(d)) return;
-    localStorage.setItem('zulri_checkout', JSON.stringify({nombre: d.nombre, tel: d.tel, muni: d.muni, dir: d.dir}));
+    localStorage.setItem('zulri_checkout', JSON.stringify({nombre: d.nombre, carnet: d.carnet, muni: d.muni, dir: d.dir}));
     const wa = DATA.tienda.whatsapp || '';
     if (wa) window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(d.msg), '_blank', 'noopener');
     renderDone();
@@ -362,7 +376,6 @@
     toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
   }
 
-  // Botón compartir
   const shareBtn = $('share-btn');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
@@ -379,7 +392,6 @@
     });
   }
 
-  // Botón atrás del teléfono
   let drawerWasOpen = false;
   const _openDrawer = openDrawer;
   openDrawer = function(el) {
