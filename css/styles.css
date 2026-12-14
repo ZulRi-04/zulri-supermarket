@@ -182,8 +182,9 @@ input,select,textarea{font-size:17px;font-family:inherit}
 .foot-links{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 
 .field{display:flex;flex-direction:column;gap:7px;font-size:.85rem;font-weight:500;color:var(--text-soft);margin-bottom:16px}
-.field input,.field textarea,.form input,.form textarea{padding:13px 16px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-card);color:var(--text);font-family:inherit;outline:none;width:100%;transition:all .3s}
-.field input:focus,.field textarea:focus,.form input:focus,.form textarea:focus{border-color:var(--accent);background:var(--bg-elevated)}
+.field input,.field textarea,.field select,.form input,.form textarea,.form select{padding:13px 16px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-card);color:var(--text);font-family:inherit;outline:none;width:100%;transition:all .3s;appearance:none;-webkit-appearance:none}
+.field input:focus,.field textarea:focus,.field select:focus,.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--accent);background:var(--bg-elevated)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236e6e73' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer}
 .radios{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .radio{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .3s}
 .radio:has(input:checked){border-color:var(--accent);background:rgba(0,113,227,.05)}
@@ -206,9 +207,12 @@ input,select,textarea{font-size:17px;font-family:inherit}
 .photo-modal-nav-btn:hover{background:var(--accent);border-color:var(--accent)}
 .photo-modal-counter{color:#fff;font-size:.85rem;font-weight:500;min-width:50px;text-align:center}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;background:var(--bg-soft);border:1px solid var(--border-strong);color:var(--text);padding:14px 20px;border-radius:980px;font-size:.9rem;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg);max-width:90%;animation:toastin .35s cubic-bezier(.2,.8,.25,1);backdrop-filter:blur(20px)}
-@keyframes toastin{from{transform:translate(-50%,20px);opacity:0}}
-.toast-act{background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;font-size:.88rem;font-family:inherit;white-space:nowrap}
+/* Toast lineal estilo iOS */
+.toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:400;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);padding:14px 20px;border-radius:14px;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:toastIn .35s cubic-bezier(.2,.8,.25,1);max-width:480px;margin:0 auto}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}}
+.toast-act{background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;font-size:.88rem;font-family:inherit;white-space:nowrap;padding:6px 10px;border-radius:8px;transition:background .2s}
+.toast-act:hover{background:rgba(0,113,227,.1)}
+
 .fly{position:fixed;z-index:105;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px rgba(0,113,227,.8);pointer-events:none}
 
 @media (min-width:701px){
