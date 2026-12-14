@@ -1,4 +1,4 @@
-/* ZulRi Supermarket · catálogo, carrito, pedido y navegación */
+/* ZulRi Supermarket · catálogo, carrito, pedido y navegación atrás */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i);};
@@ -6,37 +6,48 @@ var MUNICIPIOS=['Artemisa','Alquízar','Bauta','Caimito','Candelaria','Guanajay'
 var DATA=null,cart={},started=false;
 try{cart=JSON.parse(localStorage.getItem('zulri_cart')||'{}');}catch(e){cart={};}
 var dQty=1,dId=null,lastFocus=null,undoCart=null,curPhotos=[],curIdx=0;
-var cartView='list',drawerOpen=false;
+var cartView='list',drawerOpen=false,popGuard=0;
 
-var BACK_STYLE='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.38);cursor:pointer;opacity:1;visibility:visible;overflow:visible;position:relative;z-index:6';
-var BACK_STYLE_DARK='display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;opacity:1;visibility:visible;overflow:visible;position:absolute;top:-14px;left:-14px;z-index:14';
+var FLOAT_STYLE='position:absolute;top:10px;left:10px;z-index:30;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:linear-gradient(140deg,#3aa0ff,#00c2b2);color:#fff;box-shadow:0 8px 20px rgba(10,132,255,.45);cursor:pointer;opacity:1;visibility:visible;overflow:visible';
+var PHOTO_STYLE='position:absolute;top:-14px;left:-14px;z-index:14;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;opacity:1;visibility:visible;overflow:visible';
 var BACK_SVG='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="display:block;width:19px;height:19px;min-width:19px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var PH_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 26h36" stroke="currentColor" stroke-width="2"/></svg>';
 
-function ensureBack(headId,btnId,handler,dark){
-  var head=$(headId);if(!head)return null;
-  if(!dark){head.style.display='flex';head.style.alignItems='center';head.style.gap='11px';head.style.overflow='visible';head.style.flex='0 0 auto';}
+function goBack(){popGuard++;try{history.back();}catch(e){popGuard--;}}
+function pushView(v){try{history.pushState({drawer:true,view:v},'');}catch(e){}}
+
+function mountFloat(drawerId,btnId,handler){
+  var d=$(drawerId);if(!d)return;
   var b=$(btnId);
-  if(!b){b=document.createElement('button');b.id=btnId;head.insertBefore(b,head.firstChild);}
-  b.type='button';
-  b.className='backbtn'+(dark?' on-dark':'');
+  if(!b){b=document.createElement('button');b.id=btnId;}
+  if(b.parentNode!==d)d.insertBefore(b,d.firstChild);
+  b.type='button';b.className='drawer-back';
   b.setAttribute('aria-label','Volver');
-  b.setAttribute('style',dark?BACK_STYLE_DARK:BACK_STYLE);
+  b.setAttribute('style',FLOAT_STYLE);
   b.innerHTML=BACK_SVG;
   b.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}handler();};
-  return b;
 }
 function fixBack(){
-  ensureBack('detail-head','detail-back',detailBack,false);
-  ensureBack('cart-head','cart-back',cartBack,false);
+  mountFloat('detail','detail-back',detailBack);
+  mountFloat('cart','cart-back',cartBack);
   var pm=$('photo-modal-close');
   if(pm){
     pm.type='button';pm.className='backbtn on-dark photo-modal-close';
-    pm.setAttribute('aria-label','Volver');pm.setAttribute('style',BACK_STYLE_DARK);
+    pm.setAttribute('aria-label','Cerrar foto');
+    pm.setAttribute('style',PHOTO_STYLE);
     pm.innerHTML=BACK_SVG;
-    pm.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}closePhotoModal();if(history.state&&history.state.photo)history.back();};
+    pm.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}closePhotoByButton();};
   }
-  if(window.zulriBackFix)window.zulriBackFix();
+  ['detail','cart'].forEach(function(id){
+    var d=$(id);if(!d)return;
+    d.style.zIndex='820';d.style.overflow='visible';
+    var h=d.querySelector('.drawer-head');
+    if(h){h.style.display='flex';h.style.alignItems='center';h.style.paddingLeft='62px';h.style.minHeight='60px';h.style.overflow='visible';}
+  });
+  var sc=$('scrim');if(sc)sc.style.zIndex='800';
+  var pmw=$('photo-modal');if(pmw)pmw.style.zIndex='900';
+  var hd=document.querySelector('.site-head');if(hd)hd.style.zIndex='40';
+  var ts=$('toast');if(ts)ts.style.zIndex='950';
 }
 window.zulriFixBack=fixBack;
 
@@ -115,22 +126,32 @@ function fly(src){
   d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.4)',opacity:.6}],{duration:550,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=function(){d.remove();};
 }
 
-function openPhotoModal(ph,i){curPhotos=ph;curIdx=i;paintPhoto();$('photo-modal').hidden=false;document.body.classList.add('lock');history.pushState({photo:true},'');fixBack();}
-function closePhotoModal(){$('photo-modal').hidden=true;if($('scrim').hidden)document.body.classList.remove('lock');}
+/* foto ampliada · cerrar solo la foto */
+function openPhotoModal(ph,i){curPhotos=ph;curIdx=i;paintPhoto();$('photo-modal').hidden=false;document.body.classList.add('lock');try{history.pushState({photo:true},'');}catch(e){}fixBack();}
+function closePhotoModal(){
+  $('photo-modal').hidden=true;
+  if($('scrim').hidden)document.body.classList.remove('lock');
+}
+function closePhotoByButton(){
+  closePhotoModal();
+  if(history.state&&history.state.photo)goBack();
+}
 function paintPhoto(){
   $('photo-modal-img').src=curPhotos[curIdx];
   $('photo-counter').textContent=(curIdx+1)+' / '+curPhotos.length;
   $('photo-prev').style.visibility=curIdx>0?'visible':'hidden';
   $('photo-next').style.visibility=curIdx<curPhotos.length-1?'visible':'hidden';
 }
-$('photo-modal-overlay').addEventListener('click',function(){closePhotoModal();if(history.state&&history.state.photo)history.back();});
+$('photo-modal-overlay').addEventListener('click',closePhotoByButton);
 $('photo-prev').addEventListener('click',function(){if(curIdx>0){curIdx--;paintPhoto();}});
 $('photo-next').addEventListener('click',function(){if(curIdx<curPhotos.length-1){curIdx++;paintPhoto();}});
 
+/* drawers */
 function openDrawer(el){
   lastFocus=document.activeElement;
   $('detail').hidden=true;$('cart').hidden=true;$('scrim').hidden=false;el.hidden=false;
-  document.body.classList.add('lock');drawerOpen=true;history.pushState({drawer:true},'');
+  document.body.classList.add('lock');drawerOpen=true;
+  try{history.pushState({drawer:true,view:'root'},'');}catch(e){}
   fixBack();
 }
 function closeDrawers(){
@@ -138,18 +159,24 @@ function closeDrawers(){
   document.body.classList.remove('lock');drawerOpen=false;cartView='list';
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
-function detailBack(){closeDrawers();if(history.state&&history.state.drawer)history.back();}
+function detailBack(){
+  if(!$('photo-modal').hidden){closePhotoByButton();return;}
+  closeDrawers();
+  if(history.state&&history.state.drawer)goBack();
+}
 function finishOrder(fromPop){
   cart={};undoCart=null;saveCart();renderBadge();
   closeDrawers();
-  if(!fromPop&&history.state&&history.state.drawer)history.back();
+  if(!fromPop&&history.state&&history.state.drawer)goBack();
   try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}
   toast('Pedido enviado · carrito vaciado');
 }
 function cartBack(){
+  if(!$('photo-modal').hidden){closePhotoByButton();return;}
   if(cartView==='done'){finishOrder(false);return;}
-  if(cartView==='checkout'){cartView='list';renderCart();return;}
-  closeDrawers();if(history.state&&history.state.drawer)history.back();
+  if(cartView==='checkout'){cartView='list';renderCart();if(history.state&&history.state.view==='checkout')goBack();return;}
+  closeDrawers();
+  if(history.state&&history.state.drawer)goBack();
 }
 function openCart(){cartView='list';renderCart();openDrawer($('cart'));}
 function openDetail(id){
@@ -210,7 +237,7 @@ function renderCheckout(b,f){
   f.innerHTML='<div class="tot-row"><span class="muted">Total</span><span class="tot">'+total()+' USD</span></div>'+(t>0?'<div class="tot-row"><span class="muted">Aprox. en CUP</span><span class="muted">≈ '+Math.round(total()*t)+' CUP</span></div>':'')+'<button class="btn oro grande" id="ck-send">💬 Enviar pedido por WhatsApp</button>';
   $('ck-send').addEventListener('click',sendOrder);
   document.querySelectorAll('input[name="ck-entrega"]').forEach(function(r){r.addEventListener('change',function(e){var a=$('ck-addr');if(a)a.style.display=e.target.value==='domicilio'?'':'none';});});
-  b.scrollTop=0;fixBack();
+  b.scrollTop=0;pushView('checkout');fixBack();
 }
 function buildMsg(){
   var t=DATA.tienda||{};
@@ -245,7 +272,7 @@ function renderDone(){
   b.innerHTML='<div class="done"><div class="done-ico">✓</div><h3>¡Pedido abierto en WhatsApp!</h3><p class="muted">Envía el mensaje en WhatsApp y coordinamos contigo el pago y la entrega.<br><br>Al volver a la tienda tu carrito se vacía solo.</p></div>';
   f.innerHTML='<button class="btn oro grande" id="done-continue">Seguir comprando</button>';
   $('done-continue').addEventListener('click',function(){finishOrder(false);});
-  fixBack();
+  pushView('done');fixBack();
 }
 var tt=null;
 function toast(msg,action){
@@ -277,10 +304,11 @@ bindClose();fixBack();
 setTimeout(fixBack,300);setTimeout(fixBack,1200);
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
-  if(!$('photo-modal').hidden){closePhotoModal();if(history.state&&history.state.photo)history.back();return;}
+  if(!$('photo-modal').hidden){closePhotoByButton();return;}
   if(drawerOpen)cartBack();
 });
 addEventListener('popstate',function(){
+  if(popGuard>0){popGuard--;return;}
   if(!$('photo-modal').hidden){closePhotoModal();return;}
   if(drawerOpen){
     if(cartView==='done'){finishOrder(true);return;}

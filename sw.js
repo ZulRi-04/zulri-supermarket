@@ -1,4 +1,4 @@
-const CACHE = 'zulri-client-84';
+const CACHE = 'zulri-client-86';
 const CORE = [
   '/zulri-supermarket/',
   '/zulri-supermarket/index.html',
