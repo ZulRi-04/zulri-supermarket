@@ -5,36 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZulRi Supermarket</title>
 <meta name="description" content="Electrodomésticos en Guanajay, Artemisa. Pide por WhatsApp.">
-<meta name="theme-color" content="#0071e3">
+<meta name="theme-color" id="meta-theme" content="#7fc9ef">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ZulRi">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>if(localStorage.getItem('zulri_dark_mode')==='true')document.documentElement.classList.add('dark');</script>
-<link rel="stylesheet" href="css/styles.css?v=41">
-<style>
-.drawer-head{display:flex!important;align-items:center!important;gap:11px!important;padding:11px 14px!important}
-.drawer-head strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
-.backbtn{width:36px;height:36px;min-width:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2,#f2f4f9);border:1px solid var(--line-2,rgba(12,18,34,.18));color:var(--blue2,#2997ff);cursor:pointer;flex-shrink:0;padding:0;transition:all .22s}
-.backbtn:hover{border-color:#2997ff;box-shadow:0 0 0 4px rgba(41,151,255,.14);transform:translateX(-2px)}
-.backbtn:active{transform:scale(.94)}
-.backbtn svg{width:17px;height:17px;display:block}
-.backbtn.on-dark{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(10px)}
-.backbtn.on-dark:hover{background:#0071e3;border-color:#0071e3}
-.photo-modal-box{position:relative}
-.photo-modal-close{position:absolute;top:-13px;left:-13px;right:auto;z-index:12}
-.pf-refresh{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2,#f2f4f9);border:1px solid var(--line-2,rgba(12,18,34,.18));color:var(--blue2,#2997ff);cursor:pointer;flex-shrink:0;padding:0}
-.pf-refresh svg{width:16px;height:16px}
-</style>
+<link rel="stylesheet" href="css/styles.css?v=80">
 </head>
 <body>
-<div class="ambient"><b></b><b></b><b></b><b></b></div><div class="grain"></div>
+<div class="ambient"><div class="mesh"></div><div class="glow"></div><div class="glow"></div><div class="glow"></div></div>
+<div id="fx"></div><div class="grain"></div>
 
 <div class="portal" id="gate-install">
-  <div class="ambient"><b></b><b></b><b></b></div><div class="grain"></div>
+  <div class="ambient"><div class="glow"></div><div class="glow"></div><div class="glow"></div></div><div class="grain"></div>
   <div class="pcard">
     <div class="logo-ring"><img src="logo.png" alt="ZulRi"></div>
     <h1 class="ptitle">ZulRi <em>Supermarket</em></h1>
@@ -52,12 +39,14 @@
       <li>Abre el menú <b>⋮</b> de Chrome.</li><li>Toca <b>Instalar aplicación</b>.</li>
       <li>Confirma con <b>Instalar</b>.</li><li>Abre <b>ZulRi</b> desde tu pantalla de inicio.</li>
     </ol></div></div>
+    <button class="pbtn ghost" id="diag-btn" style="margin-top:10px">🔎 Comprobar instalación</button>
+    <div class="diag" id="diag" hidden></div>
     <button class="pbtn ghost" id="install-done-btn" style="margin-top:10px" hidden>Ya la instalé</button>
   </div>
 </div>
 
 <div class="portal" id="gate-locked" hidden>
-  <div class="ambient"><b></b><b></b><b></b></div><div class="grain"></div>
+  <div class="ambient"><div class="glow"></div><div class="glow"></div><div class="glow"></div></div><div class="grain"></div>
   <div class="pcard">
     <div class="seal"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core">✓</span></div>
     <h1 class="ptitle" id="locked-title">Aplicación <em>instalada</em></h1>
@@ -83,10 +72,10 @@
   <div class="wrap head-in">
     <a class="brand" href="#inicio"><img src="logo.png" class="brand-ico" alt="ZulRi"><span class="brand-txt"><strong>ZulRi</strong><em>Supermarket</em></span></a>
     <div class="head-tools">
-      <button class="pf-refresh" id="hard-refresh" title="Actualizar aplicación" aria-label="Actualizar aplicación"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="iconbtn" id="hard-refresh" title="Actualizar aplicación" aria-label="Actualizar aplicación"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <label class="toggle" title="Modo oscuro"><input type="checkbox" id="dark-toggle"><span class="toggle-slider"></span></label>
-      <button class="iconbtn" id="share-btn" title="Compartir"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <button class="cart-btn" id="cart-btn"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg><span class="badge-count" id="cart-count" hidden>0</span></button>
+      <button class="iconbtn" id="share-btn" title="Compartir" aria-label="Compartir"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="cart-btn" id="cart-btn" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg><span class="badge-count" id="cart-count" hidden>0</span></button>
     </div>
   </div>
 </header>
@@ -101,14 +90,47 @@
         <p class="lede">Electrodomésticos y más, con entrega en Guanajay y Artemisa.</p>
         <div class="hero-cta">
           <a class="btn oro" href="#catalogo">Ver catálogo</a>
-          <a class="btn azul" id="h-wa" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
+          <a class="btn wa" id="h-wa" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="wrap">
+      <div class="panel-card">
+        <h2>¿Qué se te está acabando en casa?</h2>
+        <p class="panel-sub" id="panel-sub">Catálogo · cargando…</p>
+        <div class="stats">
+          <div class="stat"><div class="lb">Productos</div><div class="vl" id="stat-total">—</div><div class="sb" id="stat-total-sb">en catálogo</div></div>
+          <div class="stat"><div class="lb">Categorías</div><div class="vl sky" id="stat-cats">—</div><div class="sb">para explorar</div></div>
+          <div class="stat"><div class="lb">Disponibles</div><div class="vl mint" id="stat-disp">—</div><div class="sb" id="stat-disp-sb">listos para entrega</div></div>
+          <div class="stat"><div class="lb">Agotados</div><div class="vl" id="stat-agot">—</div><div class="sb">reponemos pronto</div></div>
+          <div class="stat"><div class="lb">Precio desde</div><div class="vl" id="stat-desde">—</div><div class="sb">USD</div></div>
+          <div class="stat"><div class="lb">Ahorro hasta</div><div class="vl mag" id="stat-ahorro">—</div><div class="sb" id="stat-ahorro-sb">en ofertas activas</div></div>
+        </div>
+        <div class="hr"></div>
+        <p class="panel-line" id="panel-line">Preparando el catálogo…</p>
+        <div class="hr"></div>
+        <div class="pills">
+          <div class="pill-field"><label for="q">Buscar producto</label><input type="search" id="q" placeholder="Nevera, split, olla…" autocomplete="off"></div>
+          <div class="pill-field"><label for="sort">Ordenar por</label>
+            <select id="sort">
+              <option value="recent">Novedades primero</option>
+              <option value="az">Nombre A–Z</option>
+              <option value="za">Nombre Z–A</option>
+              <option value="pl">Precio: menor primero</option>
+              <option value="ph">Precio: mayor primero</option>
+              <option value="off">Mayor descuento</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="catalogo" class="catalogo">
-    <div class="wrap"><h2>Catálogo</h2><p class="lede">Explora nuestras categorías.</p></div>
+    <div class="wrap"><h2>Catálogo</h2><p class="lede" id="cat-lede">Explora nuestras categorías.</p></div>
     <div id="categorias-container"></div>
   </section>
 
@@ -117,7 +139,7 @@
       <h2>Contacto</h2>
       <p class="muted" id="f-ubic"></p>
       <p class="muted" id="f-horario"></p>
-      <a class="btn oro" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
+      <a class="btn wa" id="f-wa" target="_blank" rel="noopener" hidden>💬 Escríbenos por WhatsApp</a>
       <div class="contacto-card">
         <h3>¿Cómo comprar?</h3>
         <ol><li>Añade productos al carrito 🛒</li><li>Pulsa <b>Finalizar pedido</b></li><li>Se abre WhatsApp con tu pedido listo</li><li>Coordinamos pago y entrega</li></ol>
@@ -127,6 +149,31 @@
 </main>
 
 <footer class="pie"><div class="wrap pie-in"><span>ZulRi Supermarket · Guanajay, Artemisa</span></div></footer>
+
+<nav class="bnav" id="bnav" aria-label="Navegación principal">
+  <div class="bnav-in">
+    <a class="nitem on" id="nav-inicio" href="#inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Inicio</a>
+    <a class="nitem" id="nav-catalogo" href="#catalogo"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Catálogo</a>
+    <button class="nitem" id="nav-cart" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.4" r="1.5" fill="currentColor"/><circle cx="17" cy="20.4" r="1.5" fill="currentColor"/></svg>Carrito<span class="nbadge" id="nav-cart-count" hidden>0</span></button>
+    <a class="nitem wa" id="nav-wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5.6 0 1-.5 1-1l-1.4-.9-1 .7c-1-.5-1.9-1.4-2.4-2.4l.7-1L10.5 9c-.5 0-1 .4-1 1z" fill="currentColor"/></svg>WhatsApp</a>
+    <button class="nitem" id="nav-mas" type="button"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="18" cy="12" r="1.9" fill="currentColor"/></svg>Más</button>
+  </div>
+</nav>
+
+<div class="sheet-scrim" id="sheet-scrim" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <button class="backbtn" id="sheet-close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <strong>Más opciones</strong>
+    </div>
+    <button class="srow" id="sheet-contacto" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx">Contacto y horario<span>Dónde estamos y cómo comprar</span></span></button>
+    <button class="srow" id="sheet-share" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx">Compartir catálogo<span>Envía el enlace a quien quieras</span></span></button>
+    <button class="srow" id="sheet-refresh" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx">Actualizar aplicación<span>Recarga forzada sin caché</span></span></button>
+    <div class="srow" style="cursor:default"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx">Modo oscuro<span>Cielo de día o aurora de noche</span></span><label class="toggle"><input type="checkbox" id="sheet-dark"><span class="toggle-slider"></span></label></div>
+    <p class="sheet-note" id="sheet-note">ZulRi Supermarket · Guanajay, Artemisa</p>
+  </div>
+</div>
 
 <div class="scrim" id="scrim" hidden></div>
 
@@ -159,24 +206,40 @@
 <div class="toast" id="toast" hidden><span id="toast-msg"></span><button class="toast-act" id="toast-act" hidden></button></div>
 </div>
 
-<script src="js/app.js?v=41"></script>
-<script src="platform.js?v=1"></script>
+<script src="js/app.js?v=80"></script>
 <script>
 (function(){
 var KEY='client_pwa_installed',$=function(i){return document.getElementById(i);};
 var MODES=['(display-mode: standalone)','(display-mode: fullscreen)','(display-mode: minimal-ui)','(display-mode: window-controls-overlay)'];
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-var INAPP=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|MicroMessenger/i.test(navigator.userAgent);
+var ANDROID=/Android/i.test(navigator.userAgent);
+var INAPP=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|MicroMessenger|Telegram/i.test(navigator.userAgent);
 function isApp(){return MODES.some(function(q){return matchMedia(q).matches;})||navigator.standalone===true;}
 function hideAll(){['gate-install','gate-locked','app'].forEach(function(i){$(i).hidden=true;});}
+try{if(location.search.indexOf('_r=')>=0){var cu=new URL(location.href);cu.searchParams.delete('_r');history.replaceState({},'',cu.href);}}catch(e){}
+
+var fx=$('fx');
+if(fx&&!fx.childElementCount){
+  var n=window.innerWidth<520?24:36;
+  for(var i=0;i<n;i++){
+    var s=document.createElement('i'),sz=(2+Math.random()*5).toFixed(1);
+    s.style.cssText='left:'+(Math.random()*100).toFixed(2)+'%;width:'+sz+'px;height:'+sz+'px;opacity:'+(0.3+Math.random()*0.5).toFixed(2)+';animation-duration:'+(15+Math.random()*22).toFixed(1)+'s;animation-delay:'+(-Math.random()*35).toFixed(1)+'s;';
+    fx.appendChild(s);
+  }
+}
+function themeMeta(){var m=$('meta-theme');if(m)m.setAttribute('content',document.documentElement.classList.contains('dark')?'#05080f':'#7fc9ef');}
+themeMeta();
+addEventListener('zulri:theme',themeMeta);
+
 async function detect(){if(localStorage.getItem(KEY)==='1')return true;
   if(navigator.getInstalledRelatedApps){try{var a=await navigator.getInstalledRelatedApps();if(a&&a.length){localStorage.setItem(KEY,'1');return true;}}catch(e){}}return false;}
 function locked(cel){hideAll();$('gate-locked').hidden=false;document.body.classList.add('lock');
   $('locked-title').innerHTML=cel?'Aplicación <em>instalada</em>':'Ya está <em>instalada</em>';
   $('locked-sub').textContent=cel?'Listo. A partir de ahora todo se hace desde la aplicación, no desde el navegador.':'Esta aplicación ya vive en tu teléfono. El navegador no puede usarla.';}
 async function route(){
-  if(isApp()){localStorage.setItem(KEY,'1');document.body.classList.remove('lock');hideAll();$('app').hidden=false;if(window.zulriStart)window.zulriStart();wireBack();return;}
-  if(await detect())locked(false);else{hideAll();$('gate-install').hidden=false;document.body.classList.remove('lock');iosMode();}
+  if(isApp()){try{localStorage.setItem(KEY,'1');}catch(e){}document.body.classList.remove('lock');hideAll();$('app').hidden=false;if(window.zulriStart)window.zulriStart();return;}
+  if(await detect())locked(false);
+  else{hideAll();$('gate-install').hidden=false;document.body.classList.remove('lock');iosMode();}
 }
 function chip(s,t){$('install-chip').dataset.s=s;$('chip-text').textContent=t;}
 function iosMode(){
@@ -190,43 +253,49 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e
   $('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');});
 $('install-btn').addEventListener('click',async function(){
   if(IOS){$('ios-guide').hidden=!$('ios-guide').hidden;return;}
-  if(!deferred){$('install-help').classList.add('open');return;}
-  $('install-btn').disabled=true;$('install-btn').textContent='⏳ Instalando…';chip('wait','Instalando…');
-  try{deferred.prompt();var r=await deferred.userChoice;if(r.outcome!=='accepted'){$('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');}}catch(e){$('install-btn').disabled=false;chip('ready','Listo para instalar');}
+  if(!deferred){$('install-help').classList.add('open');runDiag();return;}
+  this.disabled=true;this.textContent='⏳ Instalando…';chip('wait','Instalando…');
+  try{deferred.prompt();var r=await deferred.userChoice;if(r.outcome!=='accepted'){this.disabled=false;this.textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');}}
+  catch(e){this.disabled=false;chip('ready','Listo para instalar');}
   deferred=null;});
-addEventListener('appinstalled',function(){localStorage.setItem(KEY,'1');chip('done','Instalada');locked(true);});
-$('install-done-btn').addEventListener('click',function(){localStorage.setItem(KEY,'1');locked(true);});
+addEventListener('appinstalled',function(){try{localStorage.setItem(KEY,'1');}catch(e){}chip('done','Instalada');locked(true);});
+$('install-done-btn').addEventListener('click',function(){try{localStorage.setItem(KEY,'1');}catch(e){}locked(true);});
 $('install-help-btn').addEventListener('click',function(){$('install-help').classList.toggle('open');});
 $('locked-help-btn').addEventListener('click',function(){$('locked-help').classList.toggle('open');});
-$('locked-reset').addEventListener('click',async function(){localStorage.removeItem(KEY);$('gate-locked').hidden=true;$('gate-install').hidden=false;document.body.classList.remove('lock');if(await detect())locked(false);else iosMode();});
-setTimeout(function(){if(!IOS&&!deferred&&!$('gate-install').hidden){chip('wait','Usa el menú del navegador');$('install-help').classList.add('open');}},5000);
+$('locked-reset').addEventListener('click',async function(){try{localStorage.removeItem(KEY);}catch(e){}$('gate-locked').hidden=true;$('gate-install').hidden=false;document.body.classList.remove('lock');if(await detect())locked(false);else iosMode();});
+setTimeout(function(){if(!IOS&&!deferred&&!$('gate-install').hidden){chip('wait','Usa el menú del navegador');$('install-help').classList.add('open');}},6000);
 MODES.forEach(function(q){var m=matchMedia(q);if(m.addEventListener)m.addEventListener('change',function(){if(m.matches)route();});});
 document.addEventListener('visibilitychange',async function(){if(document.visibilityState==='visible'&&!isApp()&&!$('gate-install').hidden&&await detect())locked(false);});
 
-function wireBack(){
-  var db=$('detail-back');
-  if(db)db.onclick=function(){
-    $('detail').hidden=true;$('cart').hidden=true;$('scrim').hidden=true;
-    document.body.classList.remove('lock');
-    if(history.state&&history.state.drawer)history.back();
-  };
-  var pc=$('photo-modal-close');
-  if(pc)pc.onclick=function(){
-    $('photo-modal').hidden=true;
-    if($('scrim').hidden)document.body.classList.remove('lock');
-    if(history.state&&history.state.photo)history.back();
-  };
+function drow(l,st,d){return '<div class="r '+st+'"><i>'+(st==='y'?'✓':st==='w'?'!':'✕')+'</i><span>'+l+(d?'<em>'+d+'</em>':'')+'</span></div>';}
+function imgSize(src){return new Promise(function(res){var im=new Image(),done=false;var t=setTimeout(function(){if(!done){done=true;res(0);}},6000);im.onload=function(){if(!done){done=true;clearTimeout(t);res(im.naturalWidth);}};im.onerror=function(){if(!done){done=true;clearTimeout(t);res(0);}};im.src=src+'?t='+Date.now();});}
+async function runDiag(){
+  var p=$('diag');p.hidden=false;p.innerHTML='<div class="r"><span>Comprobando requisitos…</span></div>';
+  var h='',fails=0,https=location.protocol==='https:';
+  h+=drow('HTTPS seguro',https?'y':'n',location.protocol);if(!https)fails++;
+  var mf=null;
+  try{var r=await fetch('manifest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);mf=await r.json();h+=drow('Manifest accesible','y');}
+  catch(e){h+=drow('Manifest accesible','n',String(e.message||e));fails++;}
+  if(mf){
+    var dsp=/standalone|fullscreen/.test(mf.display||'');h+=drow('display standalone',dsp?'y':'n',mf.display||'—');if(!dsp)fails++;
+    h+=drow('start_url',mf.start_url?'y':'n',mf.start_url||'—');if(!mf.start_url)fails++;
+    var ic=mf.icons||[],i1=null,i5=null;
+    ic.forEach(function(i){var s=i.sizes||'';if(s.indexOf('192')>=0&&!i1)i1=i;if(s.indexOf('512')>=0&&!i5)i5=i;});
+    if(i1){var s1=await imgSize(i1.src);h+=drow('Ícono 192 px real',s1>=192?'y':'n',s1?s1+' px':'no carga (404)');if(s1<192)fails++;}else{h+=drow('Ícono 192 px real','n','falta');fails++;}
+    if(i5){var s5=await imgSize(i5.src);h+=drow('Ícono 512 px real',s5>=512?'y':'n',s5?s5+' px':'no carga (404)');if(s5<512)fails++;}else{h+=drow('Ícono 512 px real','n','falta');fails++;}
+    h+=drow('Ícono maskable',ic.some(function(i){return (i.purpose||'').indexOf('maskable')>=0;})?'y':'w','recomendado');
+  }
+  var swOk=false,scope='';
+  if(navigator.serviceWorker){try{var reg=await navigator.serviceWorker.getRegistration();if(reg){swOk=!!(reg.active||reg.waiting||reg.installing);scope=reg.scope;}}catch(e){}}
+  h+=drow('Service Worker activo',swOk?'y':'n',scope||'sin registro');if(!swOk)fails++;
+  h+=drow('Chrome ofrece instalar',deferred?'y':'w',deferred?'listo':'aún no');
+  h+=drow('Abierta como app',isApp()?'y':'w',isApp()?'sí':'no');
+  h+=drow('Dispositivo','y',IOS?'iPhone / iPad':(ANDROID?'Android':'Escritorio'));
+  h+=fails===0?'<div class="v"><b>Todo listo.</b> Pulsa Instalar aplicación y confirma con <b>Instalar</b>.</div>':'<div class="v bad"><b>Faltan '+fails+' requisito(s).</b> Por eso Chrome crea un acceso directo. Corrige los rojos y recarga.</div>';
+  p.innerHTML=h;
 }
-$('hard-refresh').addEventListener('click',async function(){
-  this.style.opacity='.5';
-  try{
-    if(navigator.serviceWorker){var rs=await navigator.serviceWorker.getRegistrations();for(var i=0;i<rs.length;i++){try{await rs[i].unregister();}catch(e){}}}
-    if(window.caches){var ks=await caches.keys();await Promise.all(ks.map(function(k){return caches.delete(k);}));}
-  }catch(e){}
-  var u=new URL(location.href);u.searchParams.set('_r',Date.now());location.replace(u.href);
-});
+$('diag-btn').addEventListener('click',function(){if($('diag').hidden)runDiag();else $('diag').hidden=true;});
 route();
-setTimeout(wireBack,400);setTimeout(wireBack,1500);
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>

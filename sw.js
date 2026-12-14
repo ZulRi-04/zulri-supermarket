@@ -1,9 +1,10 @@
-const CACHE = 'zulri-client-70';
+const CACHE = 'zulri-client-80';
 const CORE = [
   '/zulri-supermarket/',
   '/zulri-supermarket/index.html',
   '/zulri-supermarket/manifest.json',
   '/zulri-supermarket/logo.png',
+  '/zulri-supermarket/icon-180.png',
   '/zulri-supermarket/icon-192.png',
   '/zulri-supermarket/icon-512.png',
   '/zulri-supermarket/icon-maskable-512.png'
@@ -19,7 +20,12 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
-  const fresh = e.request.mode === 'navigate' || u.pathname.endsWith('platform.js') || u.pathname.endsWith('app.js') || u.pathname.endsWith('styles.css') || u.pathname.endsWith('products.json') || u.pathname.endsWith('manifest.json');
+  const fresh = e.request.mode === 'navigate'
+    || u.pathname.endsWith('index.html')
+    || u.pathname.endsWith('manifest.json')
+    || u.pathname.endsWith('app.js')
+    || u.pathname.endsWith('styles.css')
+    || u.pathname.endsWith('products.json');
   if (fresh) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }).then(r => {
       const c = r.clone(); caches.open(CACHE).then(ch => ch.put(e.request, c)); return r;
