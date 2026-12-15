@@ -91,6 +91,20 @@
       ],
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797309161184-0.jpg",
       "destacado": false
+    },
+    {
+      "id": "prod-1797347007625",
+      "nombre": "Bocina",
+      "precio": 33,
+      "precio_anterior": null,
+      "categoria": "TV",
+      "disponible": true,
+      "descripcion": "Dkfnnf",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797346999628-0.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797346999628-0.jpg",
+      "destacado": false
     }
   ]
 }
