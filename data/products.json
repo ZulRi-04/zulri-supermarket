@@ -77,6 +77,20 @@
       ],
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797308568086-0.jpg",
       "destacado": false
+    },
+    {
+      "id": "prod-1797309191373",
+      "nombre": "Vv",
+      "precio": 58,
+      "precio_anterior": null,
+      "categoria": "Climatización",
+      "disponible": true,
+      "descripcion": "",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797309161184-0.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797309161184-0.jpg",
+      "destacado": false
     }
   ]
 }
