@@ -65,6 +65,20 @@
       ],
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265853406-0.jpg",
       "destacado": false
+    },
+    {
+      "id": "prod-1797308699845",
+      "nombre": "Ecoflow delta 3 classic",
+      "precio": 600,
+      "precio_anterior": null,
+      "categoria": "Energía",
+      "disponible": true,
+      "descripcion": "Prueba",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797308568086-0.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797308568086-0.jpg",
+      "destacado": false
     }
   ]
 }
