@@ -105,6 +105,20 @@
       ],
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797346999628-0.jpg",
       "destacado": false
+    },
+    {
+      "id": "prod-1797351664748",
+      "nombre": "Inversor Sumry 4kw",
+      "precio": 370,
+      "precio_anterior": null,
+      "categoria": "Energía",
+      "disponible": true,
+      "descripcion": "",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797351657785-0.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797351657785-0.jpg",
+      "destacado": false
     }
   ]
 }
