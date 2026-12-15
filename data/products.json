@@ -46,10 +46,8 @@
       "categoria": "Cocina",
       "disponible": true,
       "descripcion": "Olla reina Lemax de 6l plateada, ideal para cualquier cocina",
-      "fotos": [
-        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265033987-0.jpg"
-      ],
-      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797265033987-0.jpg",
+      "fotos": [],
+      "foto": "",
       "destacado": false
     },
     {
