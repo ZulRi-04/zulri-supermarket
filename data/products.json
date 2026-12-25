@@ -119,6 +119,20 @@
       ],
       "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1797351657785-0.jpg",
       "destacado": false
+    },
+    {
+      "id": "prod-1798228261426",
+      "nombre": "Dkfxndsjj",
+      "precio": 586,
+      "precio_anterior": null,
+      "categoria": "Cocina",
+      "disponible": true,
+      "descripcion": "Fkcnxn",
+      "fotos": [
+        "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1798228241955-0.jpg"
+      ],
+      "foto": "https://raw.githubusercontent.com/ZulRi-04/zulri-supermarket/main/images/prod-1798228241955-0.jpg",
+      "destacado": false
     }
   ]
 }
